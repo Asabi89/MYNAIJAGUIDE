@@ -1,0 +1,338 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Reviews{% endblock %}
+{% block nav_reviews %}active{% endblock %}
+{% block page_title %}Reviews{% endblock %}
+{% block page_subtitle %}Manage and respond to customer reviews{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'dashboard_get_reviews' %}" class="inline-flex items-center gap-2 px-4 py-2 bg-[#0f172a] text-white text-sm font-medium rounded-xl hover:bg-slate-800 transition-colors">
+  <!-- Boxicon: bx-plus -->
+  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+  Get Reviews
+</a>
+{% endblock %}
+
+{% block content %}
+<!-- Stats strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+  <div class="bg-white rounded-xl border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+      <!-- Boxicon: bxs-star -->
+      <svg class="w-5 h-5 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 3.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 2.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"/></svg>
+    </div>
+    <div>
+      <p class="text-xl font-heading font-bold text-ink leading-none">{% if use_examples %}47{% else %}{{ total_reviews }}{% endif %}</p>
+      <p class="text-xs text-slate-400 mt-0.5">Total</p>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center shrink-0">
+      <!-- Boxicon: bxs-badge-check -->
+      <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M19.965 8.521C19.988 8.347 20 8.173 20 8c0-2.379-2.143-4.288-4.521-3.965C14.786 2.802 13.466 2 12 2s-2.786.802-3.479 2.035C6.138 3.712 4 5.621 4 8c0 .173.012.347.035.521C2.802 9.215 2 10.535 2 12s.802 2.785 2.035 3.479A3.976 3.976 0 0 0 4 16c0 2.379 2.138 4.283 4.521 3.965C9.214 21.198 10.534 22 12 22s2.786-.802 3.479-2.035C17.857 20.283 20 18.379 20 16c0-.173-.012-.347-.035-.521C21.198 14.785 22 13.465 22 12s-.802-2.785-2.035-3.479zm-9.01 7.895-3.667-3.714 1.424-1.404 2.257 2.286 4.327-4.294 1.408 1.42-5.749 5.706z"/></svg>
+    </div>
+    <div>
+      <p class="text-xl font-heading font-bold text-ink leading-none">{% if use_examples %}4.6{% else %}{{ avg_rating }}{% endif %}</p>
+      <p class="text-xs text-slate-400 mt-0.5">Avg Rating</p>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+      <!-- Boxicon: bx-check-double -->
+      <svg class="w-5 h-5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor"><path d="m2.394 13.742 4.743 3.62 7.616-8.704-1.506-1.316-6.384 7.296-3.257-2.486zm19.359-5.084-1.506-1.316-6.384 7.296-.753-.576-1.39 1.59 2.143 1.636z"/></svg>
+    </div>
+    <div>
+      <p class="text-xl font-heading font-bold text-ink leading-none">{% if use_examples %}38{% else %}{{ replied_count }}{% endif %}</p>
+      <p class="text-xs text-slate-400 mt-0.5">Replied</p>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200/80 px-4 py-3.5 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-lg bg-rose-50 flex items-center justify-center shrink-0">
+      <!-- Boxicon: bx-time-five -->
+      <svg class="w-5 h-5 text-rose-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z"/></svg>
+    </div>
+    <div>
+      <p class="text-xl font-heading font-bold text-ink leading-none">{% if use_examples %}9{% else %}{{ unreplied_count }}{% endif %}</p>
+      <p class="text-xs text-slate-400 mt-0.5">Pending</p>
+    </div>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="bg-white rounded-xl border border-slate-200/80 p-4 mb-6">
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-2 mr-1">
+      <!-- Boxicon: bx-filter-alt -->
+      <svg class="w-4.5 h-4.5 text-slate-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H5a1 1 0 0 0-1 1v2.59c0 .523.213 1.037.583 1.407L10 13.414V21a1.001 1.001 0 0 0 1.447.895l4-2c.339-.17.553-.516.553-.895v-5.586l5.417-5.417c.37-.37.583-.884.583-1.407V4a1 1 0 0 0-1-1zm-6.717 9.707A.997.997 0 0 0 14 13.414V18l-2 1v-5.586a.997.997 0 0 0-.293-.707L6 7V5h14l.002 2-5.719 5.707z"/></svg>
+      <span class="text-sm font-semibold text-ink">Filter</span>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      <a href="{% url 'dashboard_reviews' %}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all {% if not filter_rating and not filter_status %}bg-[#0f172a] text-white border-[#0f172a]{% else %}border-slate-200 text-slate-500 hover:border-indigo-300 hover:text-indigo-600{% endif %}">All</a>
+      <a href="?status=unreplied" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all {% if filter_status == 'unreplied' %}bg-[#0f172a] text-white border-[#0f172a]{% else %}border-slate-200 text-slate-500 hover:border-indigo-300 hover:text-indigo-600{% endif %}">Unreplied</a>
+      <a href="?status=replied" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all {% if filter_status == 'replied' %}bg-[#0f172a] text-white border-[#0f172a]{% else %}border-slate-200 text-slate-500 hover:border-indigo-300 hover:text-indigo-600{% endif %}">Replied</a>
+      {% if moderation_enabled %}
+      <a href="?status=pending" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all {% if filter_status == 'pending' %}bg-amber-500 text-white border-amber-500{% else %}border-slate-200 text-slate-500 hover:border-amber-300 hover:text-amber-600{% endif %}">
+        Pending Approval{% if pending_approval_count %} ({{ pending_approval_count }}){% endif %}
+      </a>
+      <a href="?status=rejected" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-all {% if filter_status == 'rejected' %}bg-red-500 text-white border-red-500{% else %}border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600{% endif %}">
+        Rejected
+      </a>
+      {% endif %}
+    </div>
+    <div class="w-px h-5 bg-slate-200 hidden sm:block"></div>
+    <div class="flex flex-wrap gap-1.5">
+      {% for i in "54321" %}
+      <a href="?rating={{ i }}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all {% if filter_rating == i %}bg-amber-500 text-white border-amber-500{% else %}border-slate-200 text-slate-500 hover:border-amber-300 hover:text-amber-600{% endif %}">{{ i }}★</a>
+      {% endfor %}
+    </div>
+    {% if filter_rating or filter_status %}
+    <a href="{% url 'dashboard_reviews' %}" class="ml-auto text-xs font-medium text-slate-400 hover:text-rose-500 transition-colors flex items-center gap-1">
+      <!-- Boxicon: bx-x -->
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="m16.192 6.344-4.243 4.243-4.243-4.243-1.414 1.414L10.535 12l-4.243 4.242 1.414 1.414 4.243-4.243 4.243 4.243 1.414-1.414L13.364 12l4.242-4.242z"/></svg>
+      Clear
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Example banner -->
+{% if use_examples %}
+<div class="bg-indigo-50 border border-indigo-200 rounded-xl px-5 py-4 mb-6 flex items-start gap-3">
+  <div class="w-9 h-9 rounded-lg bg-indigo-100 flex items-center justify-center shrink-0 mt-0.5">
+    <!-- Boxicon: bxs-info-circle -->
+    <svg class="w-5 h-5 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+  </div>
+  <div>
+    <p class="text-sm font-semibold text-indigo-800">These are example reviews</p>
+    <p class="text-xs text-indigo-600 mt-0.5">This is how your reviews will look once customers start leaving feedback. <a href="{% url 'dashboard_get_reviews' %}" class="underline font-medium hover:text-indigo-800">Start collecting reviews →</a></p>
+  </div>
+</div>
+{% endif %}
+
+<!-- Reviews list -->
+{% if reviews or use_examples %}
+<div class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100">
+
+  {% if use_examples %}
+    {% for review in example_reviews %}
+    <div class="p-4 sm:p-6 hover:bg-slate-50/50 transition-colors">
+      <div class="flex items-start gap-3 sm:gap-4">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+          <span class="text-xs sm:text-sm font-bold text-slate-600 uppercase">{{ review.author_name|truncatechars:1 }}</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <!-- Header -->
+          <div class="flex flex-col gap-1.5 mb-1.5">
+            <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1">
+              <span class="text-sm font-semibold text-ink">{{ review.author_name }}</span>
+              <div class="flex items-center gap-0.5">
+                {% for i in "12345" %}
+                {% if forloop.counter <= review.rating %}
+                <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 3.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 2.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"/></svg>
+                {% else %}
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 3.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 2.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"/></svg>
+                {% endif %}
+                {% endfor %}
+              </div>
+              {% if review.is_verified %}
+              <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-green-700">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.965 8.521C19.988 8.347 20 8.173 20 8c0-2.379-2.143-4.288-4.521-3.965C14.786 2.802 13.466 2 12 2s-2.786.802-3.479 2.035C6.138 3.712 4 5.621 4 8c0 .173.012.347.035.521C2.802 9.215 2 10.535 2 12s.802 2.785 2.035 3.479A3.976 3.976 0 0 0 4 16c0 2.379 2.138 4.283 4.521 3.965C9.214 21.198 10.534 22 12 22s2.786-.802 3.479-2.035C17.857 20.283 20 18.379 20 16c0-.173-.012-.347-.035-.521C21.198 14.785 22 13.465 22 12s-.802-2.785-2.035-3.479zm-9.01 7.895-3.667-3.714 1.424-1.404 2.257 2.286 4.327-4.294 1.408 1.42-5.749 5.706z"/></svg>
+                Verified
+              </span>
+              {% endif %}
+            </div>
+            <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1">
+              <span class="text-xs text-slate-400">{{ review.created_at }} ago</span>
+              <div class="sm:ml-auto flex items-center">
+                {% if review.has_reply %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="m10 15.586-3.293-3.293-1.414 1.414L10 18.414l9.707-9.707-1.414-1.414z"/></svg>
+                  Replied
+                </span>
+                {% else %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z"/></svg>
+                  Pending
+                </span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          {% if review.title %}<p class="text-sm font-semibold text-ink mb-1">{{ review.title }}</p>{% endif %}
+          <p class="text-sm text-slate-600 leading-relaxed review-text">{{ review.content }}</p>
+
+          {% if review.has_reply %}
+          <div class="mt-4 ml-2 sm:ml-4 pl-3 sm:pl-4 border-l-2 border-blue-200 py-2 bg-blue-50/40 rounded-r-lg pr-4">
+            <div class="flex items-center gap-1.5 mb-1">
+              <!-- Boxicon: bx-reply -->
+              <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="currentColor"><path d="M10 11h6v7h2v-8a1 1 0 0 0-1-1h-7V6l-5 4 5 4v-3z"/></svg>
+              <p class="text-xs font-semibold text-indigo-600">Your Reply</p>
+            </div>
+            <p class="text-sm text-slate-600">{{ review.reply_content }}</p>
+          </div>
+          {% else %}
+          <button type="button" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800 transition-colors whitespace-nowrap reply-toggle-btn">
+            <!-- Boxicon: bx-reply -->
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M10 11h6v7h2v-8a1 1 0 0 0-1-1h-7V6l-5 4 5 4v-3z"/></svg>
+            Write a reply
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+  {% else %}
+
+    {% for review in reviews %}
+    <div class="p-4 sm:p-6 hover:bg-slate-50/50 transition-colors" id="review-{{ review.id }}">
+      <div class="flex items-start gap-3 sm:gap-4">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+          <span class="text-xs sm:text-sm font-bold text-slate-600 uppercase">{{ review.author_name|default:"A"|truncatechars:1 }}</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <!-- Header -->
+          <div class="flex flex-col gap-1.5 mb-1.5">
+            <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1">
+              <span class="text-sm font-semibold text-ink">{{ review.author_name|default:"Anonymous" }}</span>
+              <div class="flex items-center gap-0.5">
+                {% for i in "12345" %}
+                {% if forloop.counter <= review.rating %}
+                <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 3.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 2.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"/></svg>
+                {% else %}
+                <svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 3.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 2.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"/></svg>
+                {% endif %}
+                {% endfor %}
+              </div>
+              {% if review.author and review.author.identity_verification.status == "APPROVED" %}
+              <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-green-700">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.965 8.521C19.988 8.347 20 8.173 20 8c0-2.379-2.143-4.288-4.521-3.965C14.786 2.802 13.466 2 12 2s-2.786.802-3.479 2.035C6.138 3.712 4 5.621 4 8c0 .173.012.347.035.521C2.802 9.215 2 10.535 2 12s.802 2.785 2.035 3.479A3.976 3.976 0 0 0 4 16c0 2.379 2.138 4.283 4.521 3.965C9.214 21.198 10.534 22 12 22s2.786-.802 3.479-2.035C17.857 20.283 20 18.379 20 16c0-.173-.012-.347-.035-.521C21.198 14.785 22 13.465 22 12s-.802-2.785-2.035-3.479zm-9.01 7.895-3.667-3.714 1.424-1.404 2.257 2.286 4.327-4.294 1.408 1.42-5.749 5.706z"/></svg>
+                Verified
+              </span>
+              {% endif %}
+            </div>
+            <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1">
+              <span class="text-xs text-slate-400">{{ review.created_at|timesince }} ago</span>
+              <div class="sm:ml-auto flex items-center gap-1.5">
+                {% if review.is_rejected and moderation_enabled %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-100">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="m16.192 6.344-4.243 4.243-4.243-4.243-1.414 1.414L10.535 12l-4.243 4.242 1.414 1.414 4.243-4.243 4.243 4.243 1.414-1.414L13.364 12l4.242-4.242z"/></svg>
+                  Rejected
+                </span>
+                {% elif not review.is_approved and moderation_enabled %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-700 border border-orange-100">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M11 7h2v7h-2zm0 8h2v2h-2z"/></svg>
+                  Awaiting Approval
+                </span>
+                {% elif review.reply %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="m10 15.586-3.293-3.293-1.414 1.414L10 18.414l9.707-9.707-1.414-1.414z"/></svg>
+                  Replied
+                </span>
+                {% else %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z"/></svg>
+                  Pending Reply
+                </span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          {% if review.title %}<p class="text-sm font-semibold text-ink mb-1">{{ review.title }}</p>{% endif %}
+          <p class="text-sm text-slate-600 leading-relaxed review-text">{{ review.content }}</p>
+
+          {% if not review.is_approved and not review.is_rejected and moderation_enabled %}
+          <!-- Approve / Reject buttons -->
+          <div class="mt-4 flex items-center gap-2 p-3 bg-amber-50/60 rounded-lg border border-amber-100">
+            <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M11 7h2v7h-2zm0 8h2v2h-2z"/></svg>
+            <p class="text-xs text-amber-700 flex-1">This review needs your approval before it's visible to the public.</p>
+            <form method="POST" action="{% url 'dashboard_reviews' %}" class="inline">
+              {% csrf_token %}
+              <input type="hidden" name="review_id" value="{{ review.id }}">
+              <input type="hidden" name="action" value="approve">
+              <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="m10 15.586-3.293-3.293-1.414 1.414L10 18.414l9.707-9.707-1.414-1.414z"/></svg>
+                Approve
+              </button>
+            </form>
+            <form method="POST" action="{% url 'dashboard_reviews' %}" class="inline">
+              {% csrf_token %}
+              <input type="hidden" name="review_id" value="{{ review.id }}">
+              <input type="hidden" name="action" value="reject">
+              <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-slate-200 text-slate-600 text-xs font-semibold rounded-lg hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="m16.192 6.344-4.243 4.243-4.243-4.243-1.414 1.414L10.535 12l-4.243 4.242 1.414 1.414 4.243-4.243 4.243 4.243 1.414-1.414L13.364 12l4.242-4.242z"/></svg>
+                Reject
+              </button>
+            </form>
+          </div>
+          {% elif review.is_rejected and moderation_enabled %}
+          <!-- Rejected notice with option to re-approve -->
+          <div class="mt-4 flex items-center gap-2 p-3 bg-red-50/60 rounded-lg border border-red-100">
+            <svg class="w-4 h-4 text-red-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="m16.192 6.344-4.243 4.243-4.243-4.243-1.414 1.414L10.535 12l-4.243 4.242 1.414 1.414 4.243-4.243 4.243 4.243 1.414-1.414L13.364 12l4.242-4.242z"/></svg>
+            <p class="text-xs text-red-700 flex-1">This review has been rejected and is hidden from the public.</p>
+            <form method="POST" action="{% url 'dashboard_reviews' %}" class="inline">
+              {% csrf_token %}
+              <input type="hidden" name="review_id" value="{{ review.id }}">
+              <input type="hidden" name="action" value="approve">
+              <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="m10 15.586-3.293-3.293-1.414 1.414L10 18.414l9.707-9.707-1.414-1.414z"/></svg>
+                Approve
+              </button>
+            </form>
+          </div>
+          {% endif %}
+
+          {% if review.reply %}
+          <div class="mt-4 ml-2 sm:ml-4 pl-3 sm:pl-4 border-l-2 border-blue-200 py-2 bg-blue-50/40 rounded-r-lg pr-4">
+            <div class="flex items-center gap-1.5 mb-1">
+              <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="currentColor"><path d="M10 11h6v7h2v-8a1 1 0 0 0-1-1h-7V6l-5 4 5 4v-3z"/></svg>
+              <p class="text-xs font-semibold text-indigo-600">Your Reply</p>
+              <span class="text-[10px] text-slate-400 ml-1">{{ review.reply.created_at|timesince }} ago</span>
+            </div>
+            <p class="text-sm text-slate-600">{{ review.reply.content }}</p>
+          </div>
+          {% else %}
+          <!-- Reply toggle -->
+          <button type="button" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800 transition-colors whitespace-nowrap reply-toggle-btn" data-review-id="{{ review.id }}">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M10 11h6v7h2v-8a1 1 0 0 0-1-1h-7V6l-5 4 5 4v-3z"/></svg>
+            Write a reply
+          </button>
+          <!-- Reply form (hidden) -->
+          <form class="mt-3 hidden reply-form" data-review-id="{{ review.id }}" method="POST" action="{% url 'dashboard_reviews' %}">
+            {% csrf_token %}
+            <input type="hidden" name="review_id" value="{{ review.id }}">
+            <textarea name="reply_content" rows="3" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all resize-none" placeholder="Write your reply to {{ review.author_name|default:'this customer' }}..."></textarea>
+            <div class="flex items-center justify-end gap-2 flex-wrap mt-2">
+              <button type="button" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors reply-cancel-btn">Cancel</button>
+              <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0f172a] text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="m21.426 11.095-17-8A.999.999 0 0 0 3.03 4.242L4.969 12 3.03 19.758a.998.998 0 0 0 1.396 1.147l17-8a1 1 0 0 0 0-1.81z"/></svg>
+                Send Reply
+              </button>
+            </div>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+  {% endif %}
+</div>
+
+{% else %}
+<div class="bg-white rounded-2xl border border-slate-200/80 py-20 text-center">
+  <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-4">
+    <svg class="w-7 h-7 text-blue-300" viewBox="0 0 24 24" fill="currentColor"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 3.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 2.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"/></svg>
+  </div>
+  <p class="text-base font-heading font-semibold text-ink">No reviews found</p>
+  <p class="text-sm text-slate-400 mt-1">Reviews matching your filters will appear here</p>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates/dashboard/reviews.js' %}"></script>
+{% endblock %}

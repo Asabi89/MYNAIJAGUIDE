@@ -1,0 +1,39 @@
+{% load category_icons %}
+
+<section class="bg-cream section-padding">
+  <div class="container-custom">
+
+    <div class="text-center mb-12">
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-3">
+        Explore Businesses
+      </h2>
+      <p class="text-muted text-sm sm:text-base max-w-md mx-auto">
+        Browse top-rated businesses across popular categories.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {% for cat in categories %}
+      <a href="{% url 'browse' %}?category={{ cat.slug }}" class="group card p-5 sm:p-6 text-center hover:shadow-md hover:border-primary/20 transition-all duration-300">
+        <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+          {{ cat|category_icon }}
+        </div>
+        <h3 class="font-heading font-semibold text-ink text-sm sm:text-base mb-1">{{ cat.name }}</h3>
+        <p class="text-muted text-xs">{{ cat.business_count }} listing{{ cat.business_count|pluralize }}</p>
+      </a>
+      {% empty %}
+      <div class="col-span-full text-center py-8">
+        <p class="text-muted text-sm">Categories coming soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="{% url 'categories' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors duration-200">
+        View all categories
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>

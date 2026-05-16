@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service{% endblock %}
+{% block meta_description %}Terms of Service for MyNaijaGuide — the rules that govern your use of our platform.{% endblock %}
+
+{% block content %}
+<section class="py-16 bg-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-8">Terms of Service</h1>
+
+    <div class="prose prose-slate max-w-none space-y-6">
+      <p class="text-slate-600 leading-relaxed">Last updated: February 2026</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">1. Acceptance of Terms</h2>
+      <p class="text-slate-600 leading-relaxed">By accessing or using MyNaijaGuide ("the Platform"), you agree to be bound by these Terms of Service. If you do not agree, you may not use the Platform.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">2. Eligibility</h2>
+      <p class="text-slate-600 leading-relaxed">You must be at least 16 years of age to create an account and use our services. By registering, you represent that you meet this requirement.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">3. User Accounts</h2>
+      <p class="text-slate-600 leading-relaxed">You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account. You agree to provide accurate and current information during registration.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">4. Reviews & Content</h2>
+      <p class="text-slate-600 leading-relaxed">When you submit a review, you grant MyNaijaGuide a non-exclusive, royalty-free licence to display, distribute, and promote your content on the Platform. You represent that:</p>
+      <ul class="list-disc list-inside text-slate-600 space-y-1">
+        <li>Your review reflects a genuine experience with the business.</li>
+        <li>You have not been paid or incentivised to write a misleading review.</li>
+        <li>Your content does not contain defamatory, abusive, or illegal material.</li>
+      </ul>
+      <p class="text-slate-600 leading-relaxed">We reserve the right to remove content that violates these terms or our community guidelines.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">5. Business Listings</h2>
+      <p class="text-slate-600 leading-relaxed">Business owners who claim a listing agree to provide accurate business information. Misrepresentation of a business identity or fraudulent claims may result in removal and account suspension.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">6. Prohibited Conduct</h2>
+      <p class="text-slate-600 leading-relaxed">You agree not to:</p>
+      <ul class="list-disc list-inside text-slate-600 space-y-1">
+        <li>Post fake, misleading, or spam reviews.</li>
+        <li>Harass, threaten, or impersonate other users.</li>
+        <li>Attempt to manipulate ratings or review counts.</li>
+        <li>Use automated tools to scrape or access the Platform.</li>
+        <li>Violate any applicable Nigerian or international law.</li>
+      </ul>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">7. Subscriptions & Payments</h2>
+      <p class="text-slate-600 leading-relaxed">Paid business plans are billed on a recurring basis. You may cancel at any time from your dashboard. Refunds are handled in accordance with our refund policy outlined at the time of purchase.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">8. Limitation of Liability</h2>
+      <p class="text-slate-600 leading-relaxed">MyNaijaGuide is provided "as is." We do not guarantee the accuracy of user-generated reviews. We are not liable for any decisions made based on information found on the Platform.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">9. Termination</h2>
+      <p class="text-slate-600 leading-relaxed">We may suspend or terminate your account at any time for violations of these terms. You may delete your account at any time by contacting us.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">10. Changes to Terms</h2>
+      <p class="text-slate-600 leading-relaxed">We may update these terms from time to time. Continued use of the Platform after changes constitutes acceptance of the updated terms.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">11. Contact</h2>
+      <p class="text-slate-600 leading-relaxed">If you have questions about these terms, contact us at <a href="mailto:{{ site.footer_email }}" class="text-blue-600 hover:underline">{{ site.footer_email }}</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

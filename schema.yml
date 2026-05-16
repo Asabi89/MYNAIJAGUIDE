@@ -1,0 +1,2733 @@
+info:
+  title: MyNaijaGuide API
+  version: 1.0.0
+  description: REST API for MyNaijaGuide authentication, business discovery, reviews,
+    subscriptions, and homepage content.
+paths:
+  /api/v1/auth/change-password/:
+    post:
+      operationId: auth_change_password_create
+      summary: Change the current user's password
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/delete-account/:
+    post:
+      operationId: auth_delete_account_create
+      summary: Delete the current user's account
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAccount'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeleteAccount'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeleteAccount'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/forgot-password/:
+    post:
+      operationId: auth_forgot_password_create
+      summary: Request a password reset OTP
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ForgotPassword'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      summary: Log in and receive JWT tokens
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      summary: Log out and optionally blacklist a refresh token
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/profile/:
+    get:
+      operationId: auth_profile_retrieve
+      summary: Get the current user's profile
+      tags:
+      - Auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    put:
+      operationId: auth_profile_update
+      summary: Replace the current user's profile
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    patch:
+      operationId: auth_profile_partial_update
+      summary: Partially update the current user's profile
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfile'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+  /api/v1/auth/resend-otp/:
+    post:
+      operationId: auth_resend_otp_create
+      summary: Resend a verification OTP
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendOTP'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResendOTP'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResendOTP'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/reset-password/:
+    post:
+      operationId: auth_reset_password_create
+      summary: Reset a password with email and OTP
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/signup/business/:
+    post:
+      operationId: auth_signup_business_create
+      summary: Create a business account
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessSignup'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BusinessSignup'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BusinessSignup'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignupResponse'
+          description: ''
+  /api/v1/auth/signup/consumer/:
+    post:
+      operationId: auth_signup_consumer_create
+      summary: Create a consumer account
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsumerSignup'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConsumerSignup'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConsumerSignup'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignupResponse'
+          description: ''
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: auth_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/auth/verify-email/:
+    post:
+      operationId: auth_verify_email_create
+      summary: Verify an email address with an OTP code
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/auth/verify-identity/:
+    get:
+      operationId: auth_verify_identity_retrieve
+      summary: Get the current user's identity verification submission
+      tags:
+      - Auth
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdentityVerificationStatus'
+          description: ''
+    post:
+      operationId: auth_verify_identity_create
+      summary: Submit identity verification documents
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentityVerification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/IdentityVerification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/IdentityVerification'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMessageResponse'
+          description: ''
+  /api/v1/businesses/:
+    get:
+      operationId: business_list
+      summary: List businesses
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+        description: Filter by category slug.
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Pagination page number.
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+        description: Optional page size up to 50.
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Search by name, description, or city.
+      - in: query
+        name: rating
+        schema:
+          type: number
+          format: double
+        description: Minimum average rating.
+      - in: query
+        name: sort
+        schema:
+          type: string
+        description: Sort by most-reviewed, highest-rated, newest, or name.
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBusinessListResponse'
+          description: ''
+  /api/v1/businesses/{slug}/:
+    get:
+      operationId: business_detail
+      summary: Get one business by slug
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/businesses/categories/:
+    get:
+      operationId: businesses_categories_list
+      summary: List active categories
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/businesses/dashboard/analytics/:
+    get:
+      operationId: businesses_dashboard_analytics_retrieve
+      summary: Get business analytics for the dashboard
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessAnalytics'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/businesses/dashboard/invitations/:
+    get:
+      operationId: businesses_dashboard_invitations_list
+      summary: List review invitations for the authenticated business
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReviewInvitationList'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/businesses/dashboard/invite/:
+    post:
+      operationId: businesses_dashboard_invite_create
+      summary: Send a review invitation email
+      tags:
+      - Businesses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewInvitationCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewInvitationCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewInvitationCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewInvitationResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/businesses/dashboard/profile/:
+    get:
+      operationId: businesses_dashboard_profile_retrieve
+      summary: Get the authenticated business profile
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessProfile'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+    put:
+      operationId: businesses_dashboard_profile_update
+      summary: Replace the authenticated business profile
+      tags:
+      - Businesses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BusinessProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BusinessProfile'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessProfile'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+    patch:
+      operationId: businesses_dashboard_profile_partial_update
+      summary: Partially update the authenticated business profile
+      tags:
+      - Businesses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessProfile'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessProfile'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/businesses/dashboard/reply/:
+    post:
+      operationId: businesses_dashboard_reply_create
+      summary: Post a reply to a review
+      tags:
+      - Businesses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewReplyCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewReplyCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewReplyCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewReplyResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/businesses/dashboard/settings/:
+    get:
+      operationId: businesses_dashboard_settings_retrieve
+      summary: Get dashboard notification and auto-reply settings
+      tags:
+      - Businesses
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+    put:
+      operationId: businesses_dashboard_settings_update
+      summary: Update dashboard notification and auto-reply settings
+      tags:
+      - Businesses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessSettings'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BusinessSettings'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BusinessSettings'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessDetailMessageResponse'
+          description: ''
+  /api/v1/pages/home/:
+    get:
+      operationId: pages_home_retrieve
+      summary: Get homepage content payload
+      tags:
+      - Pages
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomePageResponse'
+          description: ''
+  /api/v1/pages/site-settings/:
+    get:
+      operationId: pages_site_settings_retrieve
+      summary: Get public site settings
+      tags:
+      - Pages
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteSettings'
+          description: ''
+  /api/v1/reviews/:
+    get:
+      operationId: reviews_list
+      summary: List reviews
+      parameters:
+      - in: query
+        name: business
+        schema:
+          type: string
+        description: Filter by business slug.
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Pagination page number.
+      - in: query
+        name: rating
+        schema:
+          type: integer
+        description: Filter by exact rating.
+      - in: query
+        name: sort
+        schema:
+          type: string
+        description: Sort by newest, highest, or lowest.
+      tags:
+      - Reviews
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReviewListList'
+          description: ''
+    post:
+      operationId: reviews_create
+      summary: Create a review
+      tags:
+      - Reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetail'
+          description: ''
+  /api/v1/reviews/{id}/:
+    get:
+      operationId: reviews_retrieve
+      summary: Get one review
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reviews
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+    put:
+      operationId: reviews_update
+      summary: Replace one of the authenticated user's reviews
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewUpdate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetail'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+    patch:
+      operationId: reviews_partial_update
+      summary: Partially update one of the authenticated user's reviews
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReviewUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedReviewUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedReviewUpdate'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetail'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+    delete:
+      operationId: reviews_destroy
+      summary: Delete one of the authenticated user's reviews
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reviews
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+  /api/v1/reviews/{id}/report/:
+    post:
+      operationId: reviews_report_create
+      summary: Report a review
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewReport'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewReport'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewReport'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewReportResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+  /api/v1/reviews/{id}/vote/:
+    post:
+      operationId: reviews_vote_create
+      summary: Toggle a helpful vote on a review
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewVote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewVote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewVote'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewVoteResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewDetailMessageResponse'
+          description: ''
+  /api/v1/subscriptions/current/:
+    get:
+      operationId: subscriptions_current_retrieve
+      summary: Get the authenticated business user's current subscription
+      tags:
+      - Subscriptions
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/subscriptions/plans/:
+    get:
+      operationId: subscriptions_plans_list
+      summary: List active subscription plans
+      tags:
+      - Subscriptions
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/v1/subscriptions/upgrade/:
+    post:
+      operationId: subscriptions_upgrade_create
+      summary: Upgrade or downgrade a subscription
+      tags:
+      - Subscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Upgrade'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Upgrade'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Upgrade'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpgradeResponse'
+          description: ''
+components:
+  schemas:
+    AccountBusinessProfile:
+      type: object
+      properties:
+        company_name:
+          type: string
+          maxLength: 255
+        website:
+          type: string
+          format: uri
+          maxLength: 200
+        job_title:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+      required:
+      - company_name
+    AccountMessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+    BillingEnum:
+      enum:
+      - monthly
+      - yearly
+      type: string
+      description: |-
+        * `monthly` - monthly
+        * `yearly` - yearly
+    BusinessAnalytics:
+      type: object
+      properties:
+        total_reviews:
+          type: integer
+        avg_rating:
+          type: number
+          format: double
+        rating_distribution:
+          type: object
+          additionalProperties: {}
+        monthly_volume:
+          type: array
+          items:
+            type: integer
+        monthly_ratings:
+          type: array
+          items:
+            type: number
+            format: double
+        month_labels:
+          type: array
+          items:
+            type: string
+        positive_count:
+          type: integer
+        neutral_count:
+          type: integer
+        negative_count:
+          type: integer
+        response_rate:
+          type: number
+          format: double
+        recent_count:
+          type: integer
+      required:
+      - avg_rating
+      - month_labels
+      - monthly_ratings
+      - monthly_volume
+      - negative_count
+      - neutral_count
+      - positive_count
+      - rating_distribution
+      - recent_count
+      - response_rate
+      - total_reviews
+    BusinessDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slug:
+          type: string
+          maxLength: 270
+          pattern: ^[-a-zA-Z0-9_]+$
+        category:
+          type: integer
+          nullable: true
+        category_name:
+          type: string
+          readOnly: true
+          default: ''
+        description:
+          type: string
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        cover_image:
+          type: string
+          format: uri
+          nullable: true
+        address:
+          type: string
+          maxLength: 255
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        website:
+          type: string
+          format: uri
+          maxLength: 200
+        is_verified:
+          type: boolean
+        avg_rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+        review_count:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        rating_distribution:
+          type: object
+          additionalProperties:
+            type: integer
+          readOnly: true
+        recent_reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewSummary'
+          readOnly: true
+      required:
+      - category_name
+      - created_at
+      - id
+      - name
+      - rating_distribution
+      - recent_reviews
+      - updated_at
+    BusinessDetailMessageResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+      - detail
+    BusinessList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slug:
+          type: string
+          maxLength: 270
+          pattern: ^[-a-zA-Z0-9_]+$
+        category_name:
+          type: string
+          readOnly: true
+          default: ''
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        avg_rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+        review_count:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - category_name
+      - id
+      - name
+    BusinessProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        cover_image:
+          type: string
+          format: uri
+          nullable: true
+        address:
+          type: string
+          maxLength: 255
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        website:
+          type: string
+          format: uri
+          maxLength: 200
+        category:
+          type: integer
+          nullable: true
+        avg_rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+          readOnly: true
+        review_count:
+          type: integer
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - avg_rating
+      - created_at
+      - id
+      - is_verified
+      - name
+      - review_count
+      - slug
+      - updated_at
+    BusinessSettings:
+      type: object
+      properties:
+        notify_new_review:
+          type: boolean
+        notify_new_invitation:
+          type: boolean
+        notify_weekly_digest:
+          type: boolean
+        auto_reply_enabled:
+          type: boolean
+        auto_reply_message:
+          type: string
+    BusinessSignup:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        password_confirm:
+          type: string
+          writeOnly: true
+        company_name:
+          type: string
+          maxLength: 255
+        website:
+          type: string
+          format: uri
+        job_title:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+      required:
+      - company_name
+      - email
+      - first_name
+      - last_name
+      - password
+      - password_confirm
+    BusinessSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slug:
+          type: string
+          maxLength: 270
+          pattern: ^[-a-zA-Z0-9_]+$
+        avg_rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+        review_count:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        city:
+          type: string
+          maxLength: 100
+        logo:
+          type: string
+          format: uri
+          nullable: true
+      required:
+      - id
+      - name
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 120
+          pattern: ^[-a-zA-Z0-9_]+$
+        icon:
+          type: string
+          description: Icon class name, e.g. 'fa-utensils' or emoji
+          maxLength: 50
+        description:
+          type: string
+        business_count:
+          type: integer
+          readOnly: true
+      required:
+      - business_count
+      - id
+      - name
+    CategorySummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 120
+          pattern: ^[-a-zA-Z0-9_]+$
+        icon:
+          type: string
+          description: Icon class name, e.g. 'fa-utensils' or emoji
+          maxLength: 50
+        business_count:
+          type: integer
+          readOnly: true
+      required:
+      - business_count
+      - id
+      - name
+    ChangePassword:
+      type: object
+      properties:
+        old_password:
+          type: string
+          writeOnly: true
+        new_password:
+          type: string
+          writeOnly: true
+      required:
+      - new_password
+      - old_password
+    ConsumerSignup:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        password_confirm:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - first_name
+      - last_name
+      - password
+      - password_confirm
+    DeleteAccount:
+      type: object
+      properties:
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - password
+    ForgotPassword:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    HeroContent:
+      type: object
+      properties:
+        heading_line1:
+          type: string
+          maxLength: 100
+        heading_highlight:
+          type: string
+          maxLength: 100
+        subheading:
+          type: string
+        search_placeholder:
+          type: string
+          maxLength: 100
+        stat1_value:
+          type: string
+          maxLength: 20
+        stat1_label:
+          type: string
+          maxLength: 50
+        stat2_value:
+          type: string
+          maxLength: 20
+        stat2_label:
+          type: string
+          maxLength: 50
+        stat3_value:
+          type: string
+          maxLength: 20
+        stat3_label:
+          type: string
+          maxLength: 50
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - updated_at
+    HomePageResponse:
+      type: object
+      properties:
+        hero:
+          $ref: '#/components/schemas/HeroContent'
+        recent_reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecentReview'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategorySummary'
+        most_visited:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessSummary'
+        best_in_city:
+          type: string
+        best_in:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessSummary'
+        total_reviews:
+          type: integer
+        total_businesses:
+          type: integer
+        total_cities:
+          type: integer
+      required:
+      - best_in
+      - best_in_city
+      - categories
+      - hero
+      - most_visited
+      - recent_reviews
+      - total_businesses
+      - total_cities
+      - total_reviews
+    IdentityVerification:
+      type: object
+      properties:
+        id_document:
+          type: string
+          format: uri
+        selfie:
+          type: string
+          format: uri
+        status:
+          allOf:
+          - $ref: '#/components/schemas/IdentityVerificationStatusEnum'
+          readOnly: true
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - id_document
+      - selfie
+      - status
+      - submitted_at
+    IdentityVerificationStatus:
+      type: object
+      properties:
+        id_document:
+          type: string
+          nullable: true
+        selfie:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        submitted_at:
+          type: string
+          format: date-time
+          nullable: true
+    IdentityVerificationStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `APPROVED` - Approved
+        * `REJECTED` - Rejected
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    LoginResponse:
+      type: object
+      properties:
+        tokens:
+          $ref: '#/components/schemas/TokenPairResponse'
+        user:
+          $ref: '#/components/schemas/UserProfile'
+      required:
+      - tokens
+      - user
+    LogoutRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+    PaginatedBusinessListResponse:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          nullable: true
+        previous:
+          type: string
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BusinessList'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    PaginatedReviewListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewList'
+    PatchedBusinessProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        cover_image:
+          type: string
+          format: uri
+          nullable: true
+        address:
+          type: string
+          maxLength: 255
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        website:
+          type: string
+          format: uri
+          maxLength: 200
+        category:
+          type: integer
+          nullable: true
+        avg_rating:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,2})?$
+          readOnly: true
+        review_count:
+          type: integer
+          readOnly: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedReviewUpdate:
+      type: object
+      properties:
+        rating:
+          allOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          minimum: -9223372036854775808
+          maximum: 9223372036854775807
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+    PatchedUserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Email address
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        user_type:
+          allOf:
+          - $ref: '#/components/schemas/UserTypeEnum'
+          readOnly: true
+        phone:
+          type: string
+          maxLength: 20
+        avatar:
+          type: string
+          format: uri
+          nullable: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        email_verified:
+          type: boolean
+          readOnly: true
+        country:
+          type: string
+          maxLength: 100
+        language:
+          type: string
+          maxLength: 50
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+        business_profile:
+          allOf:
+          - $ref: '#/components/schemas/AccountBusinessProfile'
+          readOnly: true
+    Plan:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+        tier:
+          $ref: '#/components/schemas/TierEnum'
+        price_monthly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        price_yearly:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        review_replies_per_month:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: -1 for unlimited
+        email_invites_per_month:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: -1 for unlimited
+        sms_invites_per_month:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: -1 for unlimited
+        team_members:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        has_analytics:
+          type: boolean
+        has_review_widgets:
+          type: boolean
+        has_competitor_benchmarking:
+          type: boolean
+        has_sentiment_analysis:
+          type: boolean
+        has_api_access:
+          type: boolean
+        has_qr_code:
+          type: boolean
+        has_review_templates:
+          type: boolean
+        has_verified_badge:
+          type: boolean
+        has_export:
+          type: boolean
+        is_active:
+          type: boolean
+        sort_order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - id
+      - name
+      - tier
+    RatingEnum:
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      type: integer
+      description: |-
+        * `1` - 1
+        * `2` - 2
+        * `3` - 3
+        * `4` - 4
+        * `5` - 5
+    ReasonEnum:
+      enum:
+      - SPAM
+      - OFFENSIVE
+      - CONFLICT
+      - WRONG_BUSINESS
+      - OTHER
+      type: string
+      description: |-
+        * `SPAM` - Spam or fake review
+        * `OFFENSIVE` - Offensive or inappropriate
+        * `CONFLICT` - Conflict of interest
+        * `WRONG_BUSINESS` - Wrong business
+        * `OTHER` - Other
+    RecentReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        business_name:
+          type: string
+          readOnly: true
+        business_slug:
+          type: string
+          readOnly: true
+        author_name:
+          type: string
+          maxLength: 100
+        rating:
+          allOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          minimum: -9223372036854775808
+          maximum: 9223372036854775807
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - business_name
+      - business_slug
+      - content
+      - created_at
+      - id
+      - rating
+    ResendOTP:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    ResetPassword:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        otp_code:
+          type: string
+          maxLength: 6
+        new_password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - new_password
+      - otp_code
+    ReviewCreate:
+      type: object
+      properties:
+        business_id:
+          type: integer
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        title:
+          type: string
+          default: ''
+          maxLength: 200
+        content:
+          type: string
+      required:
+      - business_id
+      - content
+      - rating
+    ReviewDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        business_id:
+          type: integer
+          readOnly: true
+        business_name:
+          type: string
+          readOnly: true
+        business_slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        author_name:
+          type: string
+          maxLength: 100
+        rating:
+          allOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          minimum: -9223372036854775808
+          maximum: 9223372036854775807
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+        is_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        helpful_count:
+          type: integer
+          readOnly: true
+        user_vote:
+          type: boolean
+          nullable: true
+          readOnly: true
+        reply:
+          allOf:
+          - $ref: '#/components/schemas/ReviewReply'
+          readOnly: true
+      required:
+      - business_id
+      - business_name
+      - business_slug
+      - content
+      - created_at
+      - helpful_count
+      - id
+      - rating
+      - reply
+      - updated_at
+      - user_vote
+    ReviewDetailMessageResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+      - detail
+    ReviewInvitationCreate:
+      type: object
+      properties:
+        customer_name:
+          type: string
+          default: ''
+          maxLength: 150
+        customer_email:
+          type: string
+          format: email
+      required:
+      - customer_email
+    ReviewInvitationList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer_name:
+          type: string
+          maxLength: 150
+        customer_email:
+          type: string
+          format: email
+          maxLength: 254
+        status:
+          $ref: '#/components/schemas/ReviewInvitationListStatusEnum'
+        sent_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - customer_email
+      - id
+    ReviewInvitationListStatusEnum:
+      enum:
+      - PENDING
+      - SENT
+      - OPENED
+      - COMPLETED
+      - FAILED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `SENT` - Sent
+        * `OPENED` - Opened
+        * `COMPLETED` - Completed
+        * `FAILED` - Failed
+    ReviewInvitationResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        invitation:
+          $ref: '#/components/schemas/ReviewInvitationList'
+      required:
+      - invitation
+      - message
+    ReviewList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        business_id:
+          type: integer
+          readOnly: true
+        business_name:
+          type: string
+          readOnly: true
+        business_slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        author_name:
+          type: string
+          maxLength: 100
+        rating:
+          allOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          minimum: -9223372036854775808
+          maximum: 9223372036854775807
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+        is_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        helpful_count:
+          type: integer
+          readOnly: true
+        reply:
+          allOf:
+          - $ref: '#/components/schemas/ReviewReply'
+          readOnly: true
+      required:
+      - business_id
+      - business_name
+      - business_slug
+      - content
+      - created_at
+      - helpful_count
+      - id
+      - rating
+      - reply
+    ReviewReply:
+      type: object
+      properties:
+        content:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - content
+      - created_at
+    ReviewReplyCreate:
+      type: object
+      properties:
+        review_id:
+          type: integer
+        content:
+          type: string
+      required:
+      - content
+      - review_id
+    ReviewReplyPayload:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - content
+      - created_at
+      - id
+    ReviewReplyResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        reply:
+          $ref: '#/components/schemas/ReviewReplyPayload'
+      required:
+      - message
+      - reply
+    ReviewReport:
+      type: object
+      properties:
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        details:
+          type: string
+          default: ''
+      required:
+      - reason
+    ReviewReportResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+    ReviewSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        author_name:
+          type: string
+          maxLength: 100
+        rating:
+          allOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          minimum: -9223372036854775808
+          maximum: 9223372036854775807
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+        is_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        reply:
+          type: object
+          additionalProperties:
+            type: string
+          nullable: true
+          readOnly: true
+      required:
+      - content
+      - created_at
+      - id
+      - rating
+      - reply
+    ReviewUpdate:
+      type: object
+      properties:
+        rating:
+          allOf:
+          - $ref: '#/components/schemas/RatingEnum'
+          minimum: -9223372036854775808
+          maximum: 9223372036854775807
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+      required:
+      - content
+      - rating
+    ReviewVote:
+      type: object
+      properties:
+        is_helpful:
+          type: boolean
+          default: true
+    ReviewVoteResponse:
+      type: object
+      properties:
+        action:
+          type: string
+        helpful_count:
+          type: integer
+      required:
+      - action
+      - helpful_count
+    SignupResponse:
+      type: object
+      properties:
+        tokens:
+          $ref: '#/components/schemas/TokenPairResponse'
+        message:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserProfile'
+      required:
+      - message
+      - tokens
+      - user
+    SiteSettings:
+      type: object
+      properties:
+        site_name:
+          type: string
+          maxLength: 100
+        site_tagline:
+          type: string
+          maxLength: 200
+        logo:
+          type: string
+          format: uri
+          nullable: true
+        logo_alt:
+          type: string
+          maxLength: 100
+        footer_description:
+          type: string
+        copyright_text:
+          type: string
+          maxLength: 200
+        twitter_url:
+          type: string
+          format: uri
+          maxLength: 200
+        facebook_url:
+          type: string
+          format: uri
+          maxLength: 200
+        instagram_url:
+          type: string
+          format: uri
+          maxLength: 200
+        linkedin_url:
+          type: string
+          format: uri
+          maxLength: 200
+        footer_email:
+          type: string
+          format: email
+          maxLength: 254
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - updated_at
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        plan:
+          allOf:
+          - $ref: '#/components/schemas/Plan'
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/SubscriptionStatusEnum'
+        is_yearly:
+          type: boolean
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+        current_period_end:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - id
+      - plan
+      - started_at
+    SubscriptionStatusEnum:
+      enum:
+      - ACTIVE
+      - CANCELLED
+      - PAST_DUE
+      - TRIALING
+      type: string
+      description: |-
+        * `ACTIVE` - Active
+        * `CANCELLED` - Cancelled
+        * `PAST_DUE` - Past Due
+        * `TRIALING` - Trialing
+    TierEnum:
+      enum:
+      - FREE
+      - PRO
+      - ENTERPRISE
+      type: string
+      description: |-
+        * `FREE` - Free
+        * `PRO` - Pro
+        * `ENTERPRISE` - Enterprise
+    TokenPairResponse:
+      type: object
+      properties:
+        refresh:
+          type: string
+        access:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    Upgrade:
+      type: object
+      properties:
+        plan_id:
+          type: integer
+        billing:
+          allOf:
+          - $ref: '#/components/schemas/BillingEnum'
+          default: monthly
+      required:
+      - plan_id
+    UpgradeResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        subscription:
+          $ref: '#/components/schemas/Subscription'
+      required:
+      - message
+      - subscription
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Email address
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        user_type:
+          allOf:
+          - $ref: '#/components/schemas/UserTypeEnum'
+          readOnly: true
+        phone:
+          type: string
+          maxLength: 20
+        avatar:
+          type: string
+          format: uri
+          nullable: true
+        is_verified:
+          type: boolean
+          readOnly: true
+        email_verified:
+          type: boolean
+          readOnly: true
+        country:
+          type: string
+          maxLength: 100
+        language:
+          type: string
+          maxLength: 50
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+        business_profile:
+          allOf:
+          - $ref: '#/components/schemas/AccountBusinessProfile'
+          readOnly: true
+      required:
+      - business_profile
+      - date_joined
+      - email
+      - email_verified
+      - id
+      - is_verified
+      - user_type
+    UserTypeEnum:
+      enum:
+      - CONSUMER
+      - BUSINESS
+      type: string
+      description: |-
+        * `CONSUMER` - Consumer
+        * `BUSINESS` - Business
+    VerifyEmail:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        otp_code:
+          type: string
+          maxLength: 6
+      required:
+      - email
+      - otp_code
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags:
+- name: Auth
+  description: Account creation, login, profile, and verification flows.
+- name: Businesses
+  description: Public business discovery and business-owner dashboard endpoints.
+- name: Reviews
+  description: Review listing, creation, voting, and reporting endpoints.
+- name: Pages
+  description: Homepage and site-settings content used by the public site.
+- name: Subscriptions
+  description: Plan listing and subscription upgrade endpoints.

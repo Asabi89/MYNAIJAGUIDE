@@ -1,0 +1,65 @@
+{% load static %}
+
+<!-- ========== HOW IT WORKS — Split layout ========== -->
+<section id="how-it-works" class="section-padding bg-white">
+  <div class="container-custom">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+      <!-- ▸ Left — Illustration -->
+      <div class="flex-1 w-full max-w-md lg:max-w-lg order-2 lg:order-1">
+        <img
+          src="{% static 'images/undraw_decide_g91m.svg' %}"
+          alt="Managing reviews and feedback"
+          class="w-full h-auto"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- ▸ Right — Content -->
+      <div class="flex-1 order-1 lg:order-2">
+        <p class="text-sm font-semibold text-primary uppercase tracking-wider mb-3">How It Works</p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-ink mb-4">Get started in minutes</h2>
+        <p class="text-muted text-base mb-10 max-w-lg">Three simple steps to take full control of your business presence and reputation.</p>
+
+        <!-- Steps -->
+        <div class="space-y-8">
+
+          <!-- Step 1 -->
+          <div class="flex gap-4">
+            <div class="shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-heading font-bold text-sm">1</div>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg font-bold text-ink mb-1">Claim Your Business</h3>
+              <p class="text-sm text-muted leading-relaxed">Search for your business and verify ownership. It only takes a few clicks to get started.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex gap-4">
+            <div class="shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center font-heading font-bold text-sm">2</div>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg font-bold text-ink mb-1">Engage Customers</h3>
+              <p class="text-sm text-muted leading-relaxed">Respond to reviews, answer questions, and show customers you value their feedback.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex gap-4">
+            <div class="shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-heading font-bold text-sm">3</div>
+            </div>
+            <div>
+              <h3 class="font-heading text-lg font-bold text-ink mb-1">Grow Your Reputation</h3>
+              <p class="text-sm text-muted leading-relaxed">Watch your ratings climb and attract more customers with a stellar online presence.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

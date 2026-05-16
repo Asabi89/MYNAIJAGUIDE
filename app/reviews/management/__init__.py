@@ -1,0 +1,1 @@
+"""Reviews management package."""

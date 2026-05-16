@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Report Review{% endblock %}
+
+{% block content %}
+<section class="bg-cream py-10 sm:py-14">
+  <div class="container-custom text-center">
+    <h1 class="font-heading text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-2">Report Review</h1>
+    <p class="text-muted text-sm">Help us maintain quality by reporting inappropriate reviews.</p>
+  </div>
+</section>
+
+<section class="bg-white section-padding">
+  <div class="container-custom max-w-xl mx-auto">
+    <div class="card p-6">
+      <div class="mb-6 pb-4 border-b border-slate-100">
+        <p class="text-sm text-muted mb-1">Review by <strong class="text-ink">{{ review.author_name|default:"Anonymous" }}</strong></p>
+        <p class="text-sm text-muted line-clamp-2">{{ review.content|truncatewords:30 }}</p>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-4">
+          <label class="block text-xs font-medium text-ink mb-1.5">Reason for report</label>
+          <select name="reason" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200">
+            {% for value, label in reasons %}
+            <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-6">
+          <label class="block text-xs font-medium text-ink mb-1.5">Additional details <span class="text-muted font-normal">(optional)</span></label>
+          <textarea name="details" rows="3" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none" placeholder="Provide any additional context..."></textarea>
+        </div>
+        <div class="flex gap-3">
+          <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="flex-1 text-center py-2.5 rounded-xl text-sm font-medium border border-slate-200 text-muted hover:bg-slate-50 transition-all duration-200">Cancel</a>
+          <button type="submit" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold py-2.5 rounded-xl text-sm transition-all duration-200">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

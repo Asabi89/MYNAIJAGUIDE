@@ -1,0 +1,249 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Business Profile{% endblock %}
+{% block nav_profile %}active{% endblock %}
+{% block page_title %}Business Profile{% endblock %}
+{% block page_subtitle %}Manage how your business appears to customers{% endblock %}
+
+{% block page_actions %}
+{% if not editing %}
+<a href="{% url 'dashboard_profile' %}?edit=1" class="inline-flex items-center gap-1.5 px-4 py-2 bg-dash text-white text-[13px] font-medium rounded-xl hover:bg-dash-hover transition-colors duration-200">
+  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125"/></svg>
+  Edit Profile
+</a>
+{% else %}
+<a href="{% url 'dashboard_profile' %}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 text-slate-700 text-[13px] font-medium rounded-xl hover:bg-slate-200 transition-colors duration-200">
+  Cancel
+</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="w-full">
+
+  {% if messages %}
+  <div class="mb-4">
+    {% for message in messages %}
+    <div class="rounded-xl bg-dash/5 border border-dash/20 text-dash px-4 py-3 text-sm">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if not editing %}
+  <!-- ═══════ OVERVIEW MODE ═══════ -->
+  <div class="card rounded-2xl border border-slate-200/80 overflow-hidden">
+
+    <!-- Cover + Logo -->
+    <div class="relative h-28 sm:h-36 md:h-44 lg:h-52 bg-gradient-to-br from-dash/10 via-blue-50 to-slate-50">
+      {% if business.cover_image %}
+      <img src="{{ business.cover_image.url }}" alt="Cover" class="w-full h-full object-cover">
+      {% endif %}
+      <div class="absolute -bottom-8 left-4 sm:left-6">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border-2 border-white shadow-md flex items-center justify-center overflow-hidden">
+          {% if business.logo %}
+          <img src="{{ business.logo.url }}" alt="{{ business.name }}" class="w-full h-full object-cover">
+          {% else %}
+          <span class="font-heading font-bold text-dash text-xl sm:text-2xl">{{ business.name|first }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-12 sm:pt-14 px-4 pb-5 sm:px-6 sm:pb-6">
+      <!-- Name + Category -->
+      <div class="mb-6">
+        <h2 class="font-heading text-lg sm:text-xl font-bold text-ink">{{ business.name }}</h2>
+        {% if business.category %}
+        <p class="text-sm text-muted mt-0.5">{{ business.category.name }}</p>
+        {% endif %}
+        {% if business.description %}
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">{{ business.description }}</p>
+        {% else %}
+        <p class="text-sm text-slate-400 italic mt-3">No description added yet.</p>
+        {% endif %}
+      </div>
+
+      <!-- Info Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+
+        <!-- Location -->
+        <div class="flex items-start gap-3 p-3 sm:p-3.5 bg-slate-50 rounded-xl">
+          <div class="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-medium text-muted uppercase tracking-wider">Location</p>
+            {% if business.address or business.city %}
+            <p class="text-sm text-ink mt-0.5 break-words">{{ business.address }}{% if business.address and business.city %}, {% endif %}{{ business.city }}{% if business.state %}, {{ business.state }}{% endif %}</p>
+            {% else %}
+            <p class="text-sm text-slate-400 italic mt-0.5">Not set</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-start gap-3 p-3 sm:p-3.5 bg-slate-50 rounded-xl">
+          <div class="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-medium text-muted uppercase tracking-wider">Phone</p>
+            {% if business.phone %}
+            <p class="text-sm text-ink mt-0.5">{{ business.phone }}</p>
+            {% else %}
+            <p class="text-sm text-slate-400 italic mt-0.5">Not set</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="flex items-start gap-3 p-3 sm:p-3.5 bg-slate-50 rounded-xl">
+          <div class="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-medium text-muted uppercase tracking-wider">Email</p>
+            {% if business.email %}
+            <p class="text-sm text-ink mt-0.5 truncate">{{ business.email }}</p>
+            {% else %}
+            <p class="text-sm text-slate-400 italic mt-0.5">Not set</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Website -->
+        <div class="flex items-start gap-3 p-3 sm:p-3.5 bg-slate-50 rounded-xl">
+          <div class="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-medium text-muted uppercase tracking-wider">Website</p>
+            {% if business.website %}
+            <a href="{{ business.website }}" target="_blank" class="text-sm text-dash hover:underline mt-0.5 block truncate">{{ business.website }}</a>
+            {% else %}
+            <p class="text-sm text-slate-400 italic mt-0.5">Not set</p>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Stats row -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 mt-6 pt-5 border-t border-slate-100">
+        <div class="text-center min-w-[60px]">
+          <p class="text-lg font-heading font-bold text-ink">{{ business.avg_rating }}</p>
+          <p class="text-[11px] text-muted">Avg Rating</p>
+        </div>
+        <div class="w-px h-8 bg-slate-200 hidden sm:block"></div>
+        <div class="text-center min-w-[60px]">
+          <p class="text-lg font-heading font-bold text-ink">{{ business.review_count }}</p>
+          <p class="text-[11px] text-muted">Reviews</p>
+        </div>
+        <div class="w-px h-8 bg-slate-200 hidden sm:block"></div>
+        <div class="text-center min-w-[60px]">
+          <p class="text-lg font-heading font-bold text-ink">{{ business.location_display }}</p>
+          <p class="text-[11px] text-muted">Location</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- ═══════ EDIT MODE ═══════ -->
+  <div class="card p-4 sm:p-6 rounded-2xl border border-slate-200/80">
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="space-y-5">
+
+        <!-- Business Name -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">Business Name</label>
+          <input type="text" name="name" value="{{ business.name }}" class="input-field text-sm" required>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">Description</label>
+          <textarea name="description" rows="4" class="input-field text-sm" placeholder="Tell customers about your business...">{{ business.description }}</textarea>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">Category</label>
+          <select name="category" class="input-field text-sm">
+            <option value="">— Select a category —</option>
+            {% for cat in categories %}
+            <option value="{{ cat.pk }}" {% if business.category_id == cat.pk %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Logo & Cover side by side on larger screens -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Logo -->
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">Logo</label>
+            {% if business.logo %}
+            <div class="mb-2">
+              <img src="{{ business.logo.url }}" alt="Current logo" class="h-16 w-16 rounded-lg object-cover">
+            </div>
+            {% endif %}
+            <input type="file" name="logo" accept="image/*" class="input-field text-sm">
+          </div>
+
+          <!-- Cover Image -->
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">Cover Image</label>
+            {% if business.cover_image %}
+            <div class="mb-2">
+              <img src="{{ business.cover_image.url }}" alt="Current cover" class="h-16 w-full rounded-lg object-cover">
+            </div>
+            {% endif %}
+            <input type="file" name="cover_image" accept="image/*" class="input-field text-sm">
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">Address</label>
+          <input type="text" name="address" value="{{ business.address }}" class="input-field text-sm" placeholder="Street address">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">City</label>
+            <input type="text" name="city" value="{{ business.city }}" class="input-field text-sm" placeholder="e.g. Lagos">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">State</label>
+            <input type="text" name="state" value="{{ business.state }}" class="input-field text-sm" placeholder="e.g. Lagos State">
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">Phone</label>
+            <input type="tel" name="phone" value="{{ business.phone }}" class="input-field text-sm" placeholder="+234 ...">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">Email</label>
+            <input type="email" name="email" value="{{ business.email }}" class="input-field text-sm" placeholder="contact@yourbusiness.com">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">Website</label>
+          <input type="url" name="website" value="{{ business.website }}" class="input-field text-sm" placeholder="https://example.com">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="submit" class="inline-flex items-center justify-center px-6 py-2.5 bg-dash text-white text-sm font-medium rounded-xl hover:bg-dash-hover transition-colors duration-200">Save Changes</button>
+          <a href="{% url 'dashboard_profile' %}" class="inline-flex items-center justify-center px-6 py-2.5 bg-slate-100 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-200 transition-colors duration-200">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

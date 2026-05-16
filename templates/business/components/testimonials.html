@@ -1,0 +1,41 @@
+<!-- ========== TESTIMONIALS (dynamic from Testimonial model) ========== -->
+<section id="testimonials" class="section-padding bg-cream">
+  <div class="container-custom">
+
+    <!-- Header -->
+    <div class="text-center mb-12 sm:mb-16">
+      <p class="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Testimonials</p>
+      <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mb-4">Loved by business owners</h2>
+      <p class="text-muted text-base max-w-2xl mx-auto">See what businesses are saying about their experience with our platform.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+
+      {% for testimonial in testimonials %}
+      <div class="card p-7">
+        <div class="flex gap-0.5 mb-4">
+          {% for i in "12345" %}
+          <svg class="w-5 h-5 {% if forloop.counter <= testimonial.rating %}text-amber-400{% else %}text-slate-200{% endif %}" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd"/></svg>
+          {% endfor %}
+        </div>
+        <p class="text-sm text-ink leading-relaxed mb-5">"{{ testimonial.content }}"</p>
+        <div class="border-t border-slate-100 pt-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-{{ testimonial.avatar_color_from }} to-{{ testimonial.avatar_color_to }} flex items-center justify-center text-white text-sm font-bold">{{ testimonial.author_name|make_list|first|upper }}</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">{{ testimonial.author_name }}</p>
+              <p class="text-xs text-muted">{{ testimonial.author_title }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-full text-center py-8">
+        <p class="text-muted text-sm">Testimonials coming soon.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>

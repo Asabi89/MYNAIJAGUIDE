@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="bg-cream py-10 sm:py-14">
+  <div class="container-custom text-center max-w-2xl mx-auto">
+    <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink mb-3">Settings</h1>
+    <p class="text-muted text-sm md:text-base">Manage your account preferences and profile.</p>
+  </div>
+</section>
+
+<!-- Content Section -->
+<section class="bg-white section-padding">
+  <div class="container-custom max-w-3xl mx-auto space-y-6">
+
+    <!-- Section 1: Profile Information -->
+    <div class="card p-6 md:p-8 rounded-2xl">
+      <div class="flex items-center gap-2.5 mb-6">
+        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+        </svg>
+        <h2 class="font-heading font-semibold text-ink text-lg">Profile Information</h2>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="space-y-5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_profile">
+
+        <!-- Avatar Upload -->
+        <div class="flex items-center gap-5">
+          {% if user.avatar %}
+          <img src="{{ user.avatar.url }}" alt="Avatar" class="w-20 h-20 rounded-full object-cover shadow-sm">
+          {% else %}
+          <span class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-primary to-green-600 text-white text-2xl font-bold uppercase shadow-sm">
+            {{ user.first_name|first }}{{ user.last_name|first }}
+          </span>
+          {% endif %}
+          <div>
+            <button type="button" data-trigger-input="avatar_input"
+              class="bg-white border border-slate-200 text-ink text-sm font-medium px-4 py-2 rounded-xl hover:bg-slate-50 transition-all duration-200">
+              Change Photo
+            </button>
+            <input type="file" name="avatar" id="avatar_input" class="hidden" accept="image/*">
+          </div>
+        </div>
+
+        <!-- Name Fields -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="first_name" class="block text-xs font-medium text-ink mb-1.5">First Name</label>
+            <input type="text" name="first_name" id="first_name" value="{{ user.first_name }}"
+              class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200">
+          </div>
+          <div>
+            <label for="last_name" class="block text-xs font-medium text-ink mb-1.5">Last Name</label>
+            <input type="text" name="last_name" id="last_name" value="{{ user.last_name }}"
+              class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-xs font-medium text-ink mb-1.5">Email</label>
+          <input type="email" name="email" id="email" value="{{ user.email }}"
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200">
+          <p class="text-xs text-muted mt-1.5">Used for login and notifications</p>
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="phone" class="block text-xs font-medium text-ink mb-1.5">Phone</label>
+          <input type="tel" name="phone" id="phone" value="{{ user.phone }}"
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200">
+        </div>
+
+        <div>
+          <button type="submit"
+            class="bg-primary hover:bg-primary-hover text-white rounded-xl py-2.5 px-6 text-sm font-medium transition-all duration-200 shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/25">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 2: Verification Status -->
+    <div class="card p-6 md:p-8 rounded-2xl">
+      <div class="flex items-center gap-2.5 mb-6">
+        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+        <h2 class="font-heading font-semibold text-ink text-lg">Verification Status</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Identity Verification -->
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-ink font-medium">Identity Verification</p>
+          {% if user.is_verified %}
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Verified ✓</span>
+          {% elif user.verification_pending %}
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending Review</span>
+          {% else %}
+          <a href="{% url 'verify_identity' %}" class="text-sm text-primary font-medium hover:underline">Verify Now →</a>
+          {% endif %}
+        </div>
+        {% if user.verification_pending %}
+        <p class="text-xs text-muted">Your verification documents have been submitted and are currently under review.</p>
+        {% elif not user.is_verified %}
+        <p class="text-xs text-muted">Verify your identity to unlock full access and build trust with the community.</p>
+        {% endif %}
+
+        <!-- Email Verification -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <p class="text-sm text-ink font-medium">Email Verified</p>
+          {% if user.email_verified %}
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Verified ✓</span>
+          {% else %}
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-600">Not Verified</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Password -->
+    <div class="card p-6 md:p-8 rounded-2xl">
+      <div class="flex items-center gap-2.5 mb-6">
+        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+        <h2 class="font-heading font-semibold text-ink text-lg">Password</h2>
+      </div>
+
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="change_password">
+
+        <div>
+          <label for="old_password" class="block text-xs font-medium text-ink mb-1.5">Current Password</label>
+          <input type="password" name="old_password" id="old_password"
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+            placeholder="Enter current password">
+        </div>
+
+        <div>
+          <label for="new_password1" class="block text-xs font-medium text-ink mb-1.5">New Password</label>
+          <input type="password" name="new_password1" id="new_password1"
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+            placeholder="Enter new password">
+        </div>
+
+        <div>
+          <label for="new_password2" class="block text-xs font-medium text-ink mb-1.5">Confirm New Password</label>
+          <input type="password" name="new_password2" id="new_password2"
+            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+            placeholder="Confirm new password">
+        </div>
+
+        <div>
+          <button type="submit"
+            class="bg-primary hover:bg-primary-hover text-white rounded-xl py-2.5 px-6 text-sm font-medium transition-all duration-200 shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/25">
+            Update Password
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 4: Notifications -->
+    <div class="card p-6 md:p-8 rounded-2xl">
+      <div class="flex items-center gap-2.5 mb-6">
+        <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+        </svg>
+        <h2 class="font-heading font-semibold text-ink text-lg">Notifications</h2>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Email Notifications -->
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-ink font-medium">Email notifications</p>
+            <p class="text-xs text-muted mt-0.5">Receive updates about your reviews and account</p>
+          </div>
+          <button type="button" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out bg-primary" data-active="true" aria-pressed="true">
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5 mt-0.5 ml-0.5"></span>
+          </button>
+        </div>
+
+        <!-- Review Responses -->
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-ink font-medium">Review responses</p>
+            <p class="text-xs text-muted mt-0.5">Get notified when a business responds to your review</p>
+          </div>
+          <button type="button" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out bg-primary" data-active="true" aria-pressed="true">
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5 mt-0.5 ml-0.5"></span>
+          </button>
+        </div>
+
+        <!-- Weekly Digest -->
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-ink font-medium">Weekly digest</p>
+            <p class="text-xs text-muted mt-0.5">Receive a weekly summary of top-rated businesses</p>
+          </div>
+          <button type="button" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out bg-slate-300" data-active="false" aria-pressed="false">
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0 mt-0.5 ml-0.5"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Danger Zone -->
+    <div class="card p-6 md:p-8 rounded-2xl border-red-200">
+      <div class="flex items-center gap-2.5 mb-4">
+        <svg class="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+        </svg>
+        <h2 class="font-heading font-semibold text-red-600 text-lg">Delete Account</h2>
+      </div>
+      <p class="text-sm text-muted mb-5">Once you delete your account, all of your data — including reviews, profile information, and preferences — will be permanently removed. This action cannot be undone.</p>
+      <button type="button" id="delete-account-toggle"
+        class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 rounded-xl py-2.5 px-6 text-sm font-medium transition-all duration-200">
+        Delete Account
+      </button>
+
+      <!-- Delete Confirmation -->
+      <div id="delete-account-confirm" class="hidden mt-5 pt-5 border-t border-red-200">
+        <form method="post" class="space-y-4">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="delete_account">
+          <div>
+            <label for="delete_password" class="block text-xs font-medium text-ink mb-1.5">Enter your password to confirm</label>
+            <input type="password" name="password" id="delete_password"
+              class="w-full px-3.5 py-2.5 bg-white border border-red-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-400 transition-all duration-200"
+              placeholder="Enter your password" required>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="submit"
+              class="bg-red-600 hover:bg-red-700 text-white rounded-xl py-2.5 px-6 text-sm font-medium transition-all duration-200">
+              Permanently Delete
+            </button>
+            <button type="button" id="delete-account-cancel"
+              class="bg-white border border-slate-200 text-ink rounded-xl py-2.5 px-6 text-sm font-medium hover:bg-slate-50 transition-all duration-200">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates/accounts/settings.js' %}"></script>
+{% endblock %}

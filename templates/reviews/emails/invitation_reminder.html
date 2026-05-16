@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; padding:0; background-color:#f8f8f6; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8f8f6; padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:460px; background-color:#ffffff; border-radius:0; overflow:hidden;">
+
+          <!-- Logo -->
+          <tr>
+            <td style="padding:32px 32px 0; text-align:center;">
+              <img src="{{ site_url }}/static/images/logo.svg" alt="MyNaijaGuide" width="36" height="36" style="display:inline-block; vertical-align:middle; margin-right:8px;">
+              <span style="font-size:22px; font-weight:700; color:#1e293b; vertical-align:middle;">My<span style="color:#16a34a;">Naija</span>Guide</span>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:32px;">
+              <h1 style="margin:0 0 8px; font-size:22px; font-weight:700; color:#1e293b; text-align:center;">A Friendly Reminder</h1>
+              <p style="margin:0 0 24px; font-size:14px; color:#6b7280; text-align:center; line-height:1.5;">
+                {% if invitation.customer_name %}Hi {{ invitation.customer_name }},{% else %}Hi there,{% endif %}
+                we noticed you haven't had a chance to review <strong>{{ business.name }}</strong> yet. Your feedback really makes a difference!
+              </p>
+
+              <!-- CTA -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center">
+                    <a href="{{ site_url }}/r/{{ invitation.token }}/" style="display:inline-block; background-color:#16a34a; color:#ffffff; text-decoration:none; font-size:14px; font-weight:600; padding:14px 32px; border-radius:0;">Share Your Experience</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:24px 0 0; font-size:13px; color:#6b7280; text-align:center; line-height:1.5;">
+                It only takes a minute. Thank you!
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:0 32px 32px; text-align:center;">
+              <div style="border-top:1px solid #e2e8f0; padding-top:20px;">
+                <p style="margin:0; font-size:12px; color:#94a3b8;">
+                  You received this email from MyNaijaGuide.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% load static %}
+<!-- ========== STATS BAR — Minimal, numbers-first (dynamic from view context) ========== -->
+<section class="bg-white border-b border-slate-100">
+  <div class="container-custom py-12 sm:py-14">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-slate-200">
+
+      <div class="text-center lg:px-8">
+        <p class="font-heading text-3xl sm:text-4xl font-bold text-ink" data-count="{{ total_businesses|default:'0' }}" data-suffix="+">0</p>
+        <p class="text-sm text-muted mt-1.5">Businesses Registered</p>
+      </div>
+
+      <div class="text-center lg:px-8">
+        <p class="font-heading text-3xl sm:text-4xl font-bold text-ink" data-count="{{ total_reviews|default:'0' }}" data-suffix="+">0</p>
+        <p class="text-sm text-muted mt-1.5">Reviews Published</p>
+      </div>
+
+      <div class="text-center lg:px-8">
+        <p class="font-heading text-3xl sm:text-4xl font-bold text-ink" data-count="{{ claimed_businesses|default:'0' }}" data-suffix="+">0</p>
+        <p class="text-sm text-muted mt-1.5">Claimed Businesses</p>
+      </div>
+
+      <div class="text-center lg:px-8">
+        <p class="font-heading text-3xl sm:text-4xl font-bold text-ink" data-count="{{ satisfaction_pct|default:'0' }}" data-suffix="%">0</p>
+        <p class="text-sm text-muted mt-1.5">Customer Satisfaction</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="{% static 'js/templates/business/stats_bar.js' %}"></script>

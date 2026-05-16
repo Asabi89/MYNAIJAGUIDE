@@ -1,0 +1,329 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Analytics{% endblock %}
+{% block nav_analytics %}active{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+{% block page_subtitle %}Review performance and customer insights{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+{% if upgrade_required %}
+<div class="bg-white rounded-2xl border border-slate-200/80 py-20 text-center">
+  <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-dash/10 text-dash mb-4">
+    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+  </div>
+  <h3 class="text-lg font-heading font-bold text-ink">Upgrade to unlock Analytics</h3>
+  <p class="text-[13px] text-slate-500 mt-2 max-w-md mx-auto">Get detailed insights into your review performance, customer sentiment, and trends with a Pro plan or higher.</p>
+  <a href="#" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-dash text-white font-medium rounded-xl hover:bg-dash-hover transition-colors text-[13px] mt-5">Upgrade to Pro</a>
+</div>
+{% else %}
+<div
+  id="analytics-data"
+  class="hidden"
+  data-month-labels="{{ month_labels_json|escapejs }}"
+  data-monthly-volume="{{ monthly_volume_json|escapejs }}"
+  data-monthly-ratings="{{ monthly_ratings_json|escapejs }}"
+  data-rating-distribution="{{ rating_dist_json|escapejs }}"
+  data-week-labels="{{ week_labels_json|escapejs }}"
+  data-weekly-volume="{{ weekly_volume_json|escapejs }}"
+  data-top-keywords="{{ top_keywords_json|escapejs }}"
+  data-total-reviews="{{ total_reviews }}"
+  data-avg-rating="{{ avg_rating }}"
+  data-positive-count="{{ positive_count }}"
+  data-neutral-count="{{ neutral_count }}"
+  data-negative-count="{{ negative_count }}"
+></div>
+
+<!-- ═══════ STAT CARDS ═══════ -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+  <!-- Total Reviews -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-5 hover:shadow-lg hover:shadow-dash/5 hover:border-dash/30 transition-all duration-300">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-11 h-11 rounded-xl bg-dash-50 flex items-center justify-center">
+        <svg class="w-5 h-5 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+      </div>
+      {% if review_delta != 0 %}
+      <span class="inline-flex items-center gap-1 text-[11px] font-medium {% if review_delta > 0 %}text-emerald-600 bg-emerald-50{% else %}text-rose-600 bg-rose-50{% endif %} px-2 py-0.5 rounded-md">
+        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="{% if review_delta > 0 %}M4.5 19.5l15-15M8.25 4.5H19.5v11.25{% else %}M19.5 4.5l-15 15M15.75 19.5H4.5V8.25{% endif %}"/></svg>
+        {{ review_delta }}
+      </span>
+      {% endif %}
+    </div>
+    <p class="text-2xl font-heading font-bold text-ink tracking-tight">{{ total_reviews }}</p>
+    <p class="text-[13px] text-slate-400 mt-1">Total Reviews</p>
+  </div>
+
+  <!-- Average Rating -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-5 hover:shadow-lg hover:shadow-amber-500/5 hover:border-amber-200 transition-all duration-300">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center">
+        <svg class="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.745 3.745 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+      </div>
+      {% if rating_delta != 0 %}
+      <span class="inline-flex items-center gap-1 text-[11px] font-medium {% if rating_delta > 0 %}text-emerald-600 bg-emerald-50{% else %}text-rose-600 bg-rose-50{% endif %} px-2 py-0.5 rounded-md">
+        {% if rating_delta > 0 %}+{% endif %}{{ rating_delta }}
+      </span>
+      {% endif %}
+    </div>
+    <div class="flex items-baseline gap-1">
+      <p class="text-2xl font-heading font-bold text-ink tracking-tight">{{ avg_rating }}</p>
+      <span class="text-lg text-slate-300 font-medium">/5</span>
+    </div>
+    <p class="text-[13px] text-slate-400 mt-1">Average Rating</p>
+  </div>
+
+  <!-- Response Rate -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-5 hover:shadow-lg hover:shadow-emerald-500/5 hover:border-emerald-200 transition-all duration-300">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center">
+        <svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"/></svg>
+      </div>
+    </div>
+    <div class="flex items-baseline gap-1">
+      <p class="text-2xl font-heading font-bold text-ink tracking-tight">{{ response_rate }}%</p>
+    </div>
+    <p class="text-[13px] text-slate-400 mt-1">Response Rate</p>
+  </div>
+
+  <!-- New This Month -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-5 hover:shadow-lg hover:shadow-violet-500/5 hover:border-violet-200 transition-all duration-300">
+    <div class="flex items-center justify-between mb-4">
+      <div class="w-11 h-11 rounded-xl bg-violet-50 flex items-center justify-center">
+        <svg class="w-5 h-5 text-violet-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+      </div>
+      <span class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md">30 days</span>
+    </div>
+    <p class="text-2xl font-heading font-bold text-ink tracking-tight">{{ recent_count }}</p>
+    <p class="text-[13px] text-slate-400 mt-1">New This Month</p>
+  </div>
+</div>
+
+<!-- ═══════ CHARTS ROW 1 ═══════ -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+  <!-- Review Volume (12 months) -->
+  <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-dash-50 flex items-center justify-center">
+          <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-ink text-[15px]">Review Volume</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Last 12 months</p>
+        </div>
+      </div>
+    </div>
+    <div class="h-[300px]">
+      <canvas id="volumeChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Sentiment Donut -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-9 h-9 rounded-lg bg-violet-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-violet-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z"/></svg>
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-ink text-[15px]">Sentiment</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">All-time breakdown</p>
+      </div>
+    </div>
+    <div class="h-[200px] flex items-center justify-center">
+      <canvas id="sentimentDonut"></canvas>
+    </div>
+    <div class="flex items-center justify-center gap-5 mt-5 pt-4 border-t border-slate-100">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-dash"></span>
+        <span class="text-[11px] text-slate-500">Positive <span class="font-semibold text-ink">({{ positive_count }})</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span class="text-[11px] text-slate-500">Neutral <span class="font-semibold text-ink">({{ neutral_count }})</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+        <span class="text-[11px] text-slate-500">Negative <span class="font-semibold text-ink">({{ negative_count }})</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CHARTS ROW 2 ═══════ -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+  <!-- Rating Trend -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-ink text-[15px]">Rating Trend</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Average rating per month</p>
+      </div>
+    </div>
+    <div class="h-[260px]">
+      <canvas id="ratingTrendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Rating Distribution -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-9 h-9 rounded-lg bg-dash-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-ink text-[15px]">Rating Distribution</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Breakdown by star rating</p>
+      </div>
+    </div>
+    <div class="space-y-3" id="rating-dist-bars">
+      {% for star in "54321" %}
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1 w-12 shrink-0">
+          <span class="text-[13px] font-semibold text-ink">{{ star }}</span>
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
+        </div>
+        <div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-700 {% if star == '5' %}bg-dash{% elif star == '4' %}bg-dash/70{% elif star == '3' %}bg-amber-400{% elif star == '2' %}bg-rose-300{% else %}bg-rose-400{% endif %} dist-bar" data-star="{{ star }}" style="width: 0%"></div>
+        </div>
+        <span class="text-[13px] font-medium text-slate-500 w-8 text-right dist-count" data-star="{{ star }}">0</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ROW 3: Weekly + Funnel + Keywords ═══════ -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+  <!-- Weekly Volume -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-ink text-[15px]">Weekly Activity</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Last 8 weeks</p>
+      </div>
+    </div>
+    <div class="h-[200px]">
+      <canvas id="weeklyChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Invitation Funnel -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-9 h-9 rounded-lg bg-dash-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z"/></svg>
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-ink text-[15px]">Invitation Funnel</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Email invitation performance</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[13px] font-medium text-slate-600">Sent</span>
+          <span class="text-[13px] font-bold text-ink">{{ invites_sent }}</span>
+        </div>
+        <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-dash rounded-full" style="width: 100%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[13px] font-medium text-slate-600">Opened</span>
+          <span class="text-[13px] font-bold text-ink">{{ invites_opened }}</span>
+        </div>
+        <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-dash/70 rounded-full" style="width: {% if invites_sent > 0 %}{% widthratio invites_opened invites_sent 100 %}{% else %}0{% endif %}%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[13px] font-medium text-slate-600">Completed</span>
+          <span class="text-[13px] font-bold text-ink">{{ invites_completed }}</span>
+        </div>
+        <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-500 rounded-full" style="width: {% if invites_sent > 0 %}{% widthratio invites_completed invites_sent 100 %}{% else %}0{% endif %}%"></div>
+        </div>
+      </div>
+
+      {% if invites_sent > 0 %}
+      <div class="pt-3 border-t border-slate-100">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="text-center bg-slate-50 rounded-xl py-3">
+            <p class="text-lg font-heading font-bold text-ink">{% widthratio invites_opened invites_sent 100 %}%</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Open Rate</p>
+          </div>
+          <div class="text-center bg-emerald-50/50 rounded-xl py-3">
+            <p class="text-lg font-heading font-bold text-emerald-600">{% widthratio invites_completed invites_sent 100 %}%</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Conversion</p>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Top Keywords -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-9 h-9 rounded-lg bg-violet-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-violet-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z"/></svg>
+      </div>
+      <div>
+        <h2 class="font-heading font-bold text-ink text-[15px]">Top Keywords</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Most mentioned words</p>
+      </div>
+    </div>
+    <div class="space-y-2" id="keywords-container"></div>
+    <div id="keywords-empty" class="hidden py-8 text-center">
+      <p class="text-[13px] text-slate-400">Not enough reviews for keywords</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ RESPONSE OVERVIEW ═══════ -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center">
+      <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+    </div>
+    <div>
+      <h2 class="font-heading font-bold text-ink text-[15px]">Response Overview</h2>
+      <p class="text-[11px] text-slate-400 mt-0.5">How quickly you respond to reviews</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <div class="text-center bg-slate-50 rounded-xl py-6">
+      <p class="text-3xl font-heading font-bold text-ink">{{ replied_count }}</p>
+      <p class="text-[13px] text-slate-400 mt-1">Replied</p>
+    </div>
+    <div class="text-center bg-amber-50/50 rounded-xl py-6">
+      <p class="text-3xl font-heading font-bold text-amber-600">{{ unreplied_count }}</p>
+      <p class="text-[13px] text-slate-400 mt-1">Pending Reply</p>
+    </div>
+    <div class="text-center bg-dash-50/50 rounded-xl py-6">
+      <p class="text-3xl font-heading font-bold text-dash">{{ response_rate }}%</p>
+      <p class="text-[13px] text-slate-400 mt-1">Response Rate</p>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if not upgrade_required %}
+<script src="{% static 'js/templates/dashboard/analytics.js' %}"></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,121 @@
+<!-- ========== PRICING ========== -->
+<section class="section-padding bg-white" id="pricing">
+  <div class="container-custom">
+
+    <!-- Header -->
+    <div class="text-center mb-12 sm:mb-16">
+      <p class="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Pricing</p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-ink mb-3">Simple, transparent pricing</h2>
+      <p class="text-muted text-base max-w-2xl mx-auto">Start free and upgrade as you grow. No hidden fees, cancel anytime.</p>
+    </div>
+
+    <!-- Pricing cards -->
+    <div class="grid md:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto">
+
+      {% for plan in plans %}
+      <div class="card p-8 flex flex-col{% if plan.tier == 'PRO' %} relative border-2 border-primary shadow-lg shadow-primary/10{% endif %}">
+        {% if plan.tier == 'PRO' %}
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+          <span class="px-4 py-1 bg-primary text-white text-xs font-bold rounded-full shadow-lg shadow-primary/25">Most Popular</span>
+        </div>
+        {% endif %}
+        <div class="mb-6">
+          <h3 class="font-heading text-xl font-bold text-ink">{{ plan.name }}</h3>
+          <p class="text-sm text-muted mt-1">
+            {% if plan.tier == 'FREE' %}For businesses just getting started
+            {% elif plan.tier == 'PRO' %}For growing businesses
+            {% else %}For large organizations{% endif %}
+          </p>
+        </div>
+        <div class="mb-6">
+          {% if plan.price_monthly == 0 %}
+          <span class="font-heading text-4xl font-bold text-ink">Free</span>
+          {% else %}
+          <span class="font-heading text-4xl font-bold text-ink">${{ plan.price_monthly|floatformat:0 }}</span>
+          <span class="text-muted text-sm">/month</span>
+          {% endif %}
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          <!-- Claim your business -->
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            Claim your business page
+          </li>
+          <!-- Review replies -->
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            {% if plan.review_replies_per_month == -1 %}Unlimited review replies
+            {% else %}{{ plan.review_replies_per_month }} review replies/month{% endif %}
+          </li>
+          <!-- Email invitations -->
+          <li class="flex items-center gap-2.5 text-sm {% if plan.email_invites_per_month == 0 %}text-muted{% else %}text-ink{% endif %}">
+            {% if plan.email_invites_per_month == 0 %}
+            <svg class="w-5 h-5 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+            Email invitations
+            {% else %}
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            {% if plan.email_invites_per_month == -1 %}Unlimited email invitations
+            {% else %}{{ plan.email_invites_per_month }} email invitations/month{% endif %}
+            {% endif %}
+          </li>
+          <!-- Team members -->
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            {{ plan.team_members }} team member{{ plan.team_members|pluralize }}
+          </li>
+          <!-- Analytics -->
+          <li class="flex items-center gap-2.5 text-sm {% if plan.has_analytics %}text-ink{% else %}text-muted{% endif %}">
+            {% if plan.has_analytics %}
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            {% else %}
+            <svg class="w-5 h-5 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+            {% endif %}
+            Advanced analytics
+          </li>
+          <!-- Verified badge -->
+          <li class="flex items-center gap-2.5 text-sm {% if plan.has_verified_badge %}text-ink{% else %}text-muted{% endif %}">
+            {% if plan.has_verified_badge %}
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            {% else %}
+            <svg class="w-5 h-5 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+            {% endif %}
+            Verified badge
+          </li>
+          {% if plan.has_competitor_benchmarking %}
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            Competitor benchmarking
+          </li>
+          {% endif %}
+          {% if plan.has_api_access %}
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            API access
+          </li>
+          {% endif %}
+          {% if plan.has_export %}
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            Export (CSV & PDF)
+          </li>
+          {% endif %}
+          {% if plan.has_qr_code %}
+          <li class="flex items-center gap-2.5 text-sm text-ink">
+            <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+            QR code generation
+          </li>
+          {% endif %}
+        </ul>
+        {% if plan.tier == 'PRO' %}
+        <a href="{% url 'business_signup' %}" class="btn-primary w-full text-center rounded-xl">Start Free Trial</a>
+        {% elif plan.tier == 'ENTERPRISE' %}
+        <a href="{% url 'business_signup' %}" class="btn-outline w-full text-center rounded-xl">Contact Sales</a>
+        {% else %}
+        <a href="{% url 'business_signup' %}" class="btn-outline w-full text-center rounded-xl">Get Started</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>

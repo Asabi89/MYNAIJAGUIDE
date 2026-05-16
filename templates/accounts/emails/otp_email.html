@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; padding:0; background-color:#f8f8f6; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8f8f6; padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:460px; background-color:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:32px 32px 0; text-align:center;">
+              <span style="font-size:20px; font-weight:700; color:#1a1a2e;">MyNaija<span style="color:#16a34a;">Guide</span></span>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:32px;">
+              <h1 style="margin:0 0 8px; font-size:22px; font-weight:700; color:#1a1a2e; text-align:center;">Verify your email</h1>
+              <p style="margin:0 0 24px; font-size:14px; color:#6b7280; text-align:center; line-height:1.5;">
+                Enter the code below to complete your registration.
+              </p>
+
+              <!-- OTP Code -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center">
+                    <div style="display:inline-block; background-color:#f1f5f9; border-radius:12px; padding:16px 32px; letter-spacing:8px; font-size:32px; font-weight:700; color:#1a1a2e; font-family:'Courier New',monospace;">
+                      {{ otp_code }}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:24px 0 0; font-size:13px; color:#6b7280; text-align:center; line-height:1.5;">
+                This code expires in <strong style="color:#1a1a2e;">10 minutes</strong>. If you didn't create an account, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:0 32px 32px; text-align:center;">
+              <div style="border-top:1px solid #e2e8f0; padding-top:20px;">
+                <p style="margin:0; font-size:12px; color:#94a3b8;">
+                  &copy; {{ year|default:"2026" }} MyNaijaGuide. All rights reserved.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Settings{% endblock %}
+{% block nav_settings %}active{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block page_subtitle %}Manage your account and preferences{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl space-y-6">
+
+  <!-- Account Info -->
+  <div class="card p-6">
+    <h3 class="font-heading font-bold text-ink mb-4">Account Information</h3>
+    <div class="space-y-4">
+      <div class="flex items-center justify-between py-2">
+        <div>
+          <p class="text-sm font-medium text-ink">Email</p>
+          <p class="text-sm text-muted">{{ user.email }}</p>
+        </div>
+        {% if email_verified %}
+        <span class="inline-flex items-center gap-1 text-xs font-medium text-dash">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Verified
+        </span>
+        {% else %}
+        <a href="{% url 'verify_email' %}?email={{ user.email }}" class="text-xs font-medium text-amber-600 hover:text-amber-700 transition-colors">Verify Email</a>
+        {% endif %}
+      </div>
+      <div class="border-t border-slate-100 pt-4">
+        <p class="text-sm font-medium text-ink">Name</p>
+        <p class="text-sm text-muted">{{ user.get_full_name|default:user.username }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan -->
+  <div class="card p-6">
+    <h3 class="font-heading font-bold text-ink mb-4">Subscription</h3>
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm font-medium text-ink">Current Plan</p>
+        <p class="text-sm text-muted">{{ plan_display|default:"Free" }}</p>
+      </div>
+      <a href="{% url 'dashboard_manage_plan' %}" class="btn-outline rounded-xl text-sm px-4 py-2">
+        {% if plan_tier == "FREE" %}Upgrade{% else %}Manage Plan{% endif %}
+      </a>
+    </div>
+  </div>
+
+  <!-- Notification Preferences -->
+  <div class="card p-6">
+    <h3 class="font-heading font-bold text-ink mb-4">Notification Preferences</h3>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="section" value="notifications">
+      <div class="space-y-4">
+        <label class="flex items-center justify-between py-2 cursor-pointer">
+          <div>
+            <p class="text-sm font-medium text-ink">New Review Alerts</p>
+            <p class="text-sm text-muted">Get notified when someone leaves a review</p>
+          </div>
+          <input type="checkbox" name="notify_new_review" {% if business.notify_new_review %}checked{% endif %}
+            class="w-5 h-5 rounded border-slate-300 text-dash focus:ring-dash">
+        </label>
+        <label class="flex items-center justify-between py-2 cursor-pointer border-t border-slate-100 pt-4">
+          <div>
+            <p class="text-sm font-medium text-ink">Invitation Updates</p>
+            <p class="text-sm text-muted">Get notified when an invitation is opened or completed</p>
+          </div>
+          <input type="checkbox" name="notify_new_invitation" {% if business.notify_new_invitation %}checked{% endif %}
+            class="w-5 h-5 rounded border-slate-300 text-dash focus:ring-dash">
+        </label>
+        <label class="flex items-center justify-between py-2 cursor-pointer border-t border-slate-100 pt-4">
+          <div>
+            <p class="text-sm font-medium text-ink">Weekly Digest</p>
+            <p class="text-sm text-muted">Receive a weekly summary of your reviews and stats</p>
+          </div>
+          <input type="checkbox" name="notify_weekly_digest" {% if business.notify_weekly_digest %}checked{% endif %}
+            class="w-5 h-5 rounded border-slate-300 text-dash focus:ring-dash">
+        </label>
+      </div>
+      <div class="mt-6">
+        <button type="submit" class="inline-flex items-center justify-center px-5 py-2 bg-dash text-white text-sm font-medium rounded-xl hover:bg-dash-hover transition-colors duration-200">Save Notifications</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Auto-Reply -->
+  <div class="card p-6">
+    <h3 class="font-heading font-bold text-ink mb-4">Auto-Reply Settings</h3>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="section" value="auto_reply">
+      <div class="space-y-4">
+        <label class="flex items-center justify-between py-2 cursor-pointer">
+          <div>
+            <p class="text-sm font-medium text-ink">Enable Auto-Reply</p>
+            <p class="text-sm text-muted">Automatically reply to new reviews with a default message</p>
+          </div>
+          <input type="checkbox" name="auto_reply_enabled" {% if business.auto_reply_enabled %}checked{% endif %}
+            class="w-5 h-5 rounded border-slate-300 text-dash focus:ring-dash"
+            data-toggle-disabled-target="auto_reply_message">
+        </label>
+        <div>
+          <label for="auto_reply_message" class="block text-sm font-medium text-ink mb-1.5">Auto-Reply Message</label>
+          <textarea name="auto_reply_message" id="auto_reply_message" rows="4"
+            {% if not business.auto_reply_enabled %}disabled{% endif %}
+            class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 focus:ring-dash focus:border-dash disabled:opacity-50 disabled:bg-slate-50"
+            placeholder="Thank you for your review! We appreciate your feedback...">{{ business.auto_reply_message }}</textarea>
+        </div>
+      </div>
+      <div class="mt-6">
+        <button type="submit" class="inline-flex items-center justify-center px-5 py-2 bg-dash text-white text-sm font-medium rounded-xl hover:bg-dash-hover transition-colors duration-200">Save Auto-Reply</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Danger Zone -->
+  <div class="card p-6 border-red-200">
+    <h3 class="font-heading font-bold text-red-600 mb-2">Danger Zone</h3>
+    <p class="text-sm text-muted mb-4">Permanently delete your business account and all associated data.</p>
+    <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium text-red-600 border border-red-200 hover:bg-red-50 transition-colors">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+      Delete Account
+    </button>
+  </div>
+
+</div>
+
+{% endblock %}

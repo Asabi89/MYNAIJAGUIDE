@@ -1,0 +1,159 @@
+{% extends "base_auth.html" %}
+{% load static %}
+{% block title %}Verify Email{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex">
+
+  <!-- Left panel - branding -->
+  <div class="hidden lg:flex lg:w-5/12 relative bg-ink overflow-hidden flex-col justify-between p-10">
+    <!-- Background accents -->
+    <div class="absolute top-[-20%] right-[-15%] w-[400px] h-[400px] rounded-full opacity-25" style="background: radial-gradient(circle, rgba(22,163,74,0.5) 0%, transparent 60%);"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-[300px] h-[300px] rounded-full opacity-20" style="background: radial-gradient(circle, rgba(16,185,129,0.4) 0%, transparent 60%);"></div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <!-- Logo -->
+    <div class="relative z-10">
+      <a href="/" class="flex items-center gap-2 shrink-0">
+        {% if site.logo %}
+        <img src="{{ site.logo.url }}" alt="{{ site.logo_alt|default:'MyNaijaGuide' }}" style="max-height:36px;max-width:180px;width:auto;height:auto;object-fit:contain;">
+        {% else %}
+        <img src="{% static 'images/logo.png' %}" alt="MyNaijaGuide" style="height:28px;width:28px;object-fit:contain;filter:brightness(0) invert(1);">
+        <span class="font-heading text-xl font-extrabold tracking-tight">
+          <span style="color:#fff;">MY</span><span style="color:#16a34a;">NAIJA</span><span style="color:#fff;">GUIDE</span>
+        </span>
+        {% endif %}
+      </a>
+    </div>
+
+    <!-- Centered message -->
+    <div class="relative z-10">
+      <h2 class="font-heading text-3xl font-bold text-white leading-tight mb-3">
+        Almost<br>there! <span class="text-gradient">✓</span>
+      </h2>
+      <p class="text-slate-400 text-sm leading-relaxed max-w-xs">
+        Verify your email to unlock all features and start sharing your experiences.
+      </p>
+
+      <!-- Benefits -->
+      <div class="mt-8 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-slate-400 text-sm">Write trusted reviews</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-slate-400 text-sm">Build your reputation</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-slate-400 text-sm">Join the community</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom security note -->
+    <div class="relative z-10">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+          <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+          </svg>
+        </div>
+        <p class="text-slate-500 text-xs">Your information is secure with us</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel - OTP form -->
+  <div class="flex-1 flex items-center justify-center px-6 py-12 bg-cream">
+    <div class="w-full max-w-sm">
+
+      <!-- Mobile logo -->
+      <div class="lg:hidden text-center mb-8">
+        <a href="/" class="flex items-center justify-center gap-2 shrink-0">
+          {% if site.logo %}
+          <img src="{{ site.logo.url }}" alt="{{ site.logo_alt|default:'MyNaijaGuide' }}" style="max-height:36px;max-width:180px;width:auto;height:auto;object-fit:contain;">
+          {% else %}
+          <img src="{% static 'images/logo.png' %}" alt="MyNaijaGuide" style="height:28px;width:28px;object-fit:contain;">
+          <span class="font-heading text-xl font-extrabold tracking-tight">
+            <span style="color:#0f172a;">MY</span><span style="color:#16a34a;">NAIJA</span><span style="color:#0f172a;">GUIDE</span>
+          </span>
+          {% endif %}
+        </a>
+      </div>
+
+      <!-- Email icon -->
+      <div class="flex justify-center mb-6">
+        <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center">
+          <svg class="w-8 h-8 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-ink mb-1 text-center">Check your inbox</h1>
+      <p class="text-muted text-sm mb-8 text-center">
+        We've sent a 6-digit verification code to<br>
+        <span class="font-semibold text-ink">{{ email }}</span>
+      </p>
+
+      <!-- Error messages -->
+      {% if error %}
+      <div class="bg-red-50 border border-red-200 rounded-lg px-4 py-3 mb-6">
+        <p class="text-red-700 text-sm">{{ error }}</p>
+      </div>
+      {% endif %}
+
+      <form method="post" id="otp-form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="email" value="{{ email }}">
+        <input type="hidden" name="otp_code" id="otp-hidden">
+
+        <!-- OTP inputs -->
+        <div class="flex justify-center gap-3 mb-6">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-input w-12 h-12 text-center text-xl font-bold bg-white border border-slate-200 rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200" data-index="0" autocomplete="one-time-code">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-input w-12 h-12 text-center text-xl font-bold bg-white border border-slate-200 rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200" data-index="1">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-input w-12 h-12 text-center text-xl font-bold bg-white border border-slate-200 rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200" data-index="2">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-input w-12 h-12 text-center text-xl font-bold bg-white border border-slate-200 rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200" data-index="3">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-input w-12 h-12 text-center text-xl font-bold bg-white border border-slate-200 rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200" data-index="4">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-input w-12 h-12 text-center text-xl font-bold bg-white border border-slate-200 rounded-xl text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200" data-index="5">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 rounded-xl transition-all duration-200 shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/25 text-sm">
+          Verify Email
+        </button>
+      </form>
+
+      <!-- Resend -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-muted">
+          Didn't receive the code?
+          <form method="post" action="{% url 'resend_otp' %}" class="inline" id="resend-form">
+            {% csrf_token %}
+            <input type="hidden" name="email" value="{{ email }}">
+            <button type="submit" id="resend-btn" class="font-semibold text-primary hover:text-primary-hover transition disabled:opacity-50 disabled:cursor-not-allowed">
+              Resend Code
+            </button>
+          </form>
+          <span id="resend-timer" class="text-muted text-sm hidden"></span>
+        </p>
+      </div>
+
+      <!-- Back to signup -->
+      <div class="mt-8 text-center">
+        <p class="text-sm text-muted">
+          <a href="{% url 'consumer_signup' %}" class="font-semibold text-primary hover:text-primary-hover transition">← Back to signup</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates/accounts/verify_email.js' %}"></script>
+{% endblock %}

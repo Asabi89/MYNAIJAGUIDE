@@ -1,0 +1,39 @@
+<!-- ========== OUR PARTNERS (dynamic from Partner model) ========== -->
+<section id="partners" class="py-12 sm:py-16 bg-white border-t border-slate-100">
+  <div class="container-custom">
+
+    <!-- Header -->
+    <div class="text-center mb-10 sm:mb-12">
+      <p class="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Our Partners</p>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-ink mb-3">Trusted by industry leaders</h2>
+      <p class="text-muted text-base max-w-2xl mx-auto">We work with leading companies and organizations to deliver the best experience for businesses everywhere.</p>
+    </div>
+
+    <!-- Logo grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8 items-center max-w-5xl mx-auto">
+
+      {% for partner in partners %}
+      <{% if partner.website %}a href="{{ partner.website }}" target="_blank" rel="noopener noreferrer"{% else %}div{% endif %} class="flex items-center justify-center p-4 rounded-xl grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300" title="{{ partner.name }}">
+        {% if partner.logo_svg %}
+          {{ partner.logo_svg|safe }}
+        {% elif partner.logo %}
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="h-8 w-auto object-contain">
+        {% else %}
+          <span class="font-heading font-bold text-lg text-ink">{{ partner.name }}</span>
+        {% endif %}
+      </{% if partner.website %}a{% else %}div{% endif %}>
+      {% empty %}
+      <div class="col-span-full text-center py-8">
+        <p class="text-muted text-sm">Partners coming soon.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- Trust message -->
+    <div class="text-center mt-10 sm:mt-12">
+      <p class="text-sm text-muted">Integrating with the tools you already use to grow your business</p>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<!-- Cookie Consent Banner — slides from left -->
+ {% load static %}
+<div id="cookie-banner" style="display:none;position:fixed;bottom:24px;left:24px;z-index:9999;width:320px;transform:translateX(-360px);transition:transform .5s cubic-bezier(.22,1,.36,1);">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1px solid #f1f5f9;padding:20px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <span style="font-size:18px;">🍪</span>
+      <span style="font-weight:700;font-size:14px;color:#1a1a2e;">Cookie preferences</span>
+    </div>
+    <p style="font-size:12px;color:#6b7280;line-height:1.6;margin:0 0 16px;">
+      We use cookies to improve your experience.
+      <a href="{% url 'cookie_policy' %}" style="color:#16a34a;font-weight:500;text-decoration:none;">Learn more</a>
+    </p>
+    <div style="display:flex;gap:8px;">
+      <button id="cookie-reject" style="flex:1;padding:8px 0;font-size:11px;font-weight:500;color:#6b7280;background:#f1f5f9;border:none;border-radius:8px;cursor:pointer;">Reject</button>
+      <button id="cookie-manage-btn" style="flex:1;padding:8px 0;font-size:11px;font-weight:600;color:#16a34a;background:transparent;border:1.5px solid #16a34a;border-radius:8px;cursor:pointer;">Manage</button>
+      <button id="cookie-accept-all" style="flex:1;padding:8px 0;font-size:11px;font-weight:600;color:#fff;background:#16a34a;border:none;border-radius:8px;cursor:pointer;">Accept all</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cookie Manage Modal -->
+<div id="cookie-modal" style="display:none;position:fixed;inset:0;z-index:10000;justify-content:center;align-items:center;padding:16px;">
+  <div id="cookie-modal-backdrop" style="position:absolute;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);"></div>
+  <div style="position:relative;width:100%;max-width:380px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden;">
+    <div style="height:3px;background:linear-gradient(90deg,#16a34a,#34d399,#16a34a);"></div>
+    <div style="padding:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:16px;">🍪</span>
+          <span style="font-weight:700;font-size:14px;color:#1a1a2e;">Manage cookies</span>
+        </div>
+        <button id="cookie-modal-close" style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;border-radius:8px;cursor:pointer;color:#6b7280;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Essential -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border-radius:12px;padding:12px 16px;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:500;color:#1a1a2e;">Essential</span>
+        <span style="font-size:10px;font-weight:600;color:#16a34a;background:#f0fdf4;padding:2px 10px;border-radius:999px;">Always on</span>
+      </div>
+      <!-- Analytics -->
+      <div id="row-analytics" style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border-radius:12px;padding:12px 16px;margin-bottom:8px;cursor:pointer;">
+        <span style="font-size:13px;font-weight:500;color:#1a1a2e;">Analytics</span>
+        <div id="toggle-analytics" style="width:40px;height:22px;border-radius:999px;background:#cbd5e1;position:relative;cursor:pointer;transition:background .2s;">
+          <span style="position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .2s;"></span>
+        </div>
+      </div>
+      <!-- Marketing -->
+      <div id="row-marketing" style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border-radius:12px;padding:12px 16px;margin-bottom:20px;cursor:pointer;">
+        <span style="font-size:13px;font-weight:500;color:#1a1a2e;">Marketing</span>
+        <div id="toggle-marketing" style="width:40px;height:22px;border-radius:999px;background:#cbd5e1;position:relative;cursor:pointer;transition:background .2s;">
+          <span style="position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .2s;"></span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-modal-reject" style="flex:1;padding:10px 0;font-size:12px;font-weight:500;color:#6b7280;background:#f1f5f9;border:none;border-radius:12px;cursor:pointer;">Reject all</button>
+        <button id="cookie-modal-save" style="flex:1;padding:10px 0;font-size:12px;font-weight:600;color:#fff;background:#16a34a;border:none;border-radius:12px;cursor:pointer;">Save choices</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/templates/partials/cookie_consent.js' %}"></script>

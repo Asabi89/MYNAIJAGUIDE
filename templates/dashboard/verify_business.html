@@ -1,0 +1,179 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Verify Business{% endblock %}
+{% block page_title %}Business Verification{% endblock %}
+{% block page_subtitle %}Verify your business to build trust with customers{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  {% if business.is_verified %}
+  <!-- Already verified -->
+  <div class="card p-6">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.745 3.745 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-heading font-bold text-ink">Business Verified</h3>
+        <p class="text-sm text-muted mt-0.5">Your business has been verified with <span class="font-medium text-ink">{{ business.email }}</span>. A verified badge is displayed on your profile.</p>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left: Verification flow -->
+    <div class="lg:col-span-2">
+      {% if pending_email %}
+      <!-- Step 2: Enter OTP code -->
+      <div class="card p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-dash/10 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-ink">Enter verification code</h3>
+            <p class="text-sm text-muted">We sent a 6-digit code to <span class="font-medium text-ink">{{ pending_email }}</span></p>
+          </div>
+        </div>
+
+        <form method="post" class="space-y-5">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="verify_code">
+
+          <div>
+            <label for="otp_code" class="block text-sm font-medium text-ink mb-1.5">Verification Code</label>
+            <input type="text" name="otp_code" id="otp_code" required maxlength="6" pattern="[0-9]{6}"
+              class="input-field text-center text-lg tracking-[0.3em] font-mono"
+              placeholder="000000" autofocus>
+            <p class="text-xs text-muted mt-1.5">Check your inbox (and spam folder) for the 6-digit code</p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-dash text-white text-sm font-medium rounded-xl hover:bg-dash-hover transition-colors duration-200">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              Verify
+            </button>
+            <a href="{% url 'dashboard_verify_business' %}?reset=1" class="text-sm font-medium text-muted hover:text-ink transition-colors">Use a different email</a>
+          </div>
+        </form>
+
+        <!-- Resend -->
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <p class="text-sm text-muted">Didn't receive the code?</p>
+          <form method="post" class="mt-2">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="send_code">
+            <input type="hidden" name="business_email" value="{{ pending_email }}">
+            <button type="submit" class="text-sm font-medium text-dash hover:text-dash-hover transition-colors">Resend code</button>
+          </form>
+        </div>
+      </div>
+
+      {% else %}
+      <!-- Step 1: Enter professional email -->
+      <div class="card p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-dash/10 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-ink">Verify with your professional email</h3>
+            <p class="text-sm text-muted">Enter the email address associated with your business domain</p>
+          </div>
+        </div>
+
+        <form method="post" class="space-y-5">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="send_code">
+
+          <div>
+            <label for="business_email" class="block text-sm font-medium text-ink mb-1.5">Professional Business Email</label>
+            <input type="email" name="business_email" id="business_email" required
+              value="{{ business.email }}"
+              class="input-field"
+              placeholder="you@yourbusiness.com">
+            <p class="text-xs text-muted mt-1.5">Must be a business domain email. Free providers like Gmail, Yahoo, etc. are not accepted</p>
+          </div>
+
+          <div class="pt-1">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-dash text-white text-sm font-medium rounded-xl hover:bg-dash-hover transition-colors duration-200">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+              Send Verification Code
+            </button>
+          </div>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: Info sidebar -->
+    <div class="space-y-6">
+      <div class="card p-6">
+        <h3 class="font-heading font-bold text-ink mb-3">How it works</h3>
+        <ol class="text-sm text-muted space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-dash text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <p class="font-medium text-ink">Enter your business email</p>
+              <p class="text-xs mt-0.5">Use an email on your company domain (e.g. you@yourbusiness.com)</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-dash text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <p class="font-medium text-ink">Enter the verification code</p>
+              <p class="text-xs mt-0.5">We'll send a 6-digit code to that email address</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-dash text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <p class="font-medium text-ink">Get verified</p>
+              <p class="text-xs mt-0.5">A verified badge appears on your business profile instantly</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="font-heading font-bold text-ink mb-3">Why verify?</h3>
+        <ul class="text-sm text-muted space-y-3">
+          <li class="flex items-start gap-2.5">
+            <div class="w-6 h-6 rounded-md bg-dash/10 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.745 3.745 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink">Verified badge</p>
+              <p class="text-xs mt-0.5">Displayed on your business profile and review responses</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <div class="w-6 h-6 rounded-md bg-dash/10 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink">Build trust</p>
+              <p class="text-xs mt-0.5">Customers are more likely to engage with verified businesses</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <div class="w-6 h-6 rounded-md bg-dash/10 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink">Better visibility</p>
+              <p class="text-xs mt-0.5">Stand out from unverified businesses in search results</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

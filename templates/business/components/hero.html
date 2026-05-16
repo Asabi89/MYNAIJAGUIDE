@@ -1,0 +1,70 @@
+{% load static %}
+
+<!-- ========== HERO — Clean, bold, illustration-based ========== -->
+<section class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 min-h-[calc(100vh-68px)]">
+  <!-- Dot grid -->
+  <div class="absolute inset-0 opacity-[0.3]" style="background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px); background-size: 28px 28px;"></div>
+  <!-- Green glow -->
+  <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] opacity-[0.05]" style="background: radial-gradient(circle, #16a34a 0%, transparent 70%);"></div>
+
+  <div class="container-custom relative z-10 flex items-center py-16 sm:py-20 lg:py-0 lg:min-h-[calc(100vh-68px)]">
+    <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 w-full">
+
+      <!-- ▸ Left — Copy -->
+      <div class="flex-1 text-center lg:text-left">
+
+        <!-- Headline -->
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.6rem] font-bold text-ink leading-[1.08] mb-5">
+          Take control of your
+          <span class="text-gradient">online reputation</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-slate-500 text-base sm:text-lg leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">
+          Manage reviews, engage customers, and unlock powerful analytics. All from one platform built for modern businesses.
+        </p>
+
+        <!-- CTA row -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          <a href="{% url 'business_signup' %}" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-7 py-3.5 rounded-xl font-semibold text-sm shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/25 transition-all duration-200">
+            Start Free Trial
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+          <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 border border-slate-200 bg-white text-ink px-7 py-3.5 rounded-xl font-semibold text-sm hover:border-slate-300 hover:shadow-sm transition-all duration-200">
+            See How It Works
+          </a>
+        </div>
+
+        <!-- Trust signals — plain text, no icons -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-8 justify-center lg:justify-start text-xs text-slate-400">
+          <span class="flex items-center gap-1.5">
+            <span class="w-1 h-1 rounded-full bg-primary"></span>
+            Free forever plan
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1 h-1 rounded-full bg-primary"></span>
+            No credit card needed
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1 h-1 rounded-full bg-primary"></span>
+            Setup in 2 minutes
+          </span>
+        </div>
+      </div>
+
+      <!-- ▸ Right — Illustration -->
+      <div class="flex-1 w-full max-w-md lg:max-w-lg xl:max-w-xl flex items-center justify-center">
+        <img
+          src="{% static 'images/undraw_analytics-setup_ptrz.svg' %}"
+          alt="Business analytics dashboard"
+          class="w-full h-auto drop-shadow-sm"
+          loading="eager"
+        >
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom divider -->
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+</section>

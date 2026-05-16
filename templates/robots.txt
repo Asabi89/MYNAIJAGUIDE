@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /for-business/dashboard/
+Disallow: /api/
+Disallow: /accounts/
+
+Sitemap: https://mynaijaguide.com/sitemap.xml

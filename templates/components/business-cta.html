@@ -1,0 +1,41 @@
+{% load static %}
+
+<section class="py-10 sm:py-14 pb-16 sm:pb-20" style="background:#fff;">
+  <div class="container-custom">
+
+    <div class="relative overflow-hidden rounded-3xl px-8 sm:px-12 lg:px-16 py-10 sm:py-14" style="background:#0f172a;">
+
+      <!-- Subtle green glow -->
+      <div class="absolute top-0 right-0 pointer-events-none" aria-hidden="true" style="width:400px;height:400px;background:radial-gradient(circle at 100% 0%,rgba(22,163,74,0.15) 0%,transparent 60%);"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+
+        <!-- Text -->
+        <div class="flex-1 text-center lg:text-left">
+          <h3 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight mb-3" style="color:#fff;">
+            Own a business? <span style="color:#4ade80;">Get discovered.</span>
+          </h3>
+          <p class="text-sm sm:text-base leading-relaxed max-w-lg" style="color:#94a3b8;">
+            Claim your free profile, respond to reviews, and reach thousands of new customers across Nigeria.
+          </p>
+          <div class="mt-6 flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
+            <a href="{% url 'business_signup' %}" class="btn-primary text-sm font-semibold px-7 py-3 rounded-full shadow-lg" style="box-shadow:0 4px 20px rgba(22,163,74,0.3);">
+              Claim Your Business
+            </a>
+            <a href="{% url 'business_landing' %}" class="text-sm font-medium px-4 py-3 rounded-full transition-colors duration-200" style="color:#94a3b8;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">
+              Learn more →
+            </a>
+          </div>
+        </div>
+
+        <!-- Illustration -->
+        <div class="flex-shrink-0 w-full lg:w-5/12">
+          <img src="{% static 'images/client-review-web-screen-successful-4-4-star-business-opinion/Jan-Survey_2.jpg' %}" alt="Business reviews" class="w-full max-w-xs mx-auto lg:max-w-none rounded-2xl" style="mix-blend-mode:lighten;opacity:0.9;">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

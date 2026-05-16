@@ -1,0 +1,148 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}QR Code{% endblock %}
+{% block nav_qr_code %}active{% endblock %}
+{% block page_title %}QR Code{% endblock %}
+{% block page_subtitle %}Generate a custom QR code for your review page{% endblock %}
+
+{% block content %}
+{% if upgrade_required %}
+<div class="bg-white rounded-2xl border border-slate-200/80 py-20 text-center">
+  <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-dash/10 text-dash mb-4">
+    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+  </div>
+  <h3 class="text-lg font-heading font-bold text-ink">Upgrade to unlock QR Code</h3>
+  <p class="text-[13px] text-slate-500 mt-2 max-w-md mx-auto">Generate a custom QR code that links to your review page. Perfect for printed materials and in-store displays.</p>
+  <a href="{% url 'dashboard_manage_plan' %}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-dash text-white font-medium rounded-xl hover:bg-dash-hover transition-colors text-[13px] mt-5">Upgrade to Pro</a>
+</div>
+{% else %}
+<div id="qr-code-app" class="contents" data-review-url="{{ review_url|escapejs }}">
+
+<!-- ═══════ REVIEW LINK INFO ═══════ -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-6 mb-8">
+  <div class="flex items-center gap-3 mb-4">
+    <div class="w-9 h-9 rounded-lg bg-dash-50 flex items-center justify-center">
+      <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+    </div>
+    <div>
+      <h3 class="font-heading font-bold text-ink text-[15px]">Review Link</h3>
+      <p class="text-[11px] text-slate-400 mt-0.5">{{ review_link.visits }} visit{{ review_link.visits|pluralize:"s" }}</p>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <input type="text" id="review-url-input" value="{{ review_url }}" readonly class="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-[13px] font-mono text-ink bg-slate-50 focus:outline-none">
+    <button type="button" id="copy-url-btn" class="inline-flex items-center gap-2 px-4 py-2.5 bg-dash text-white font-medium rounded-xl hover:bg-dash-hover transition-colors text-[13px]">
+      <svg class="w-4 h-4 copy-url-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/></svg>
+      <span class="copy-url-text">Copy</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════ CUSTOMIZER + PREVIEW ═══════ -->
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+
+  <!-- Left: Options -->
+  <div class="lg:col-span-2 space-y-5">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+      <h3 class="font-heading font-bold text-ink text-[15px] mb-5">Customize</h3>
+      <div class="space-y-5">
+
+        <!-- Foreground Color -->
+        <div>
+          <label class="block text-[13px] font-medium text-ink mb-2">Foreground Color</label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="fg-color" value="#1e293b" class="w-10 h-10 rounded-lg border border-slate-200 cursor-pointer p-0.5">
+            <input type="text" id="fg-hex" value="#1e293b" class="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-[13px] font-mono text-ink focus:outline-none focus:ring-2 focus:ring-dash/20 focus:border-dash transition-all" maxlength="7">
+          </div>
+        </div>
+
+        <!-- Background Color -->
+        <div>
+          <label class="block text-[13px] font-medium text-ink mb-2">Background Color</label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="bg-color" value="#ffffff" class="w-10 h-10 rounded-lg border border-slate-200 cursor-pointer p-0.5">
+            <input type="text" id="bg-hex" value="#ffffff" class="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-[13px] font-mono text-ink focus:outline-none focus:ring-2 focus:ring-dash/20 focus:border-dash transition-all" maxlength="7">
+          </div>
+        </div>
+
+        <!-- QR Size -->
+        <div>
+          <label class="block text-[13px] font-medium text-ink mb-2">QR Size</label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="size-btn px-3.5 py-2 rounded-lg border-2 border-slate-200 text-[13px] font-medium text-slate-500 hover:border-slate-300 transition-all" data-size="5">Small</button>
+            <button type="button" class="size-btn active px-3.5 py-2 rounded-lg border-2 border-dash bg-dash/5 text-[13px] font-medium text-dash transition-all" data-size="10">Medium</button>
+            <button type="button" class="size-btn px-3.5 py-2 rounded-lg border-2 border-slate-200 text-[13px] font-medium text-slate-500 hover:border-slate-300 transition-all" data-size="15">Large</button>
+            <button type="button" class="size-btn px-3.5 py-2 rounded-lg border-2 border-slate-200 text-[13px] font-medium text-slate-500 hover:border-slate-300 transition-all" data-size="20">XL</button>
+          </div>
+        </div>
+
+        <!-- Border Size -->
+        <div>
+          <label class="block text-[13px] font-medium text-ink mb-2">Border Size</label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="border-btn px-3.5 py-2 rounded-lg border-2 border-slate-200 text-[13px] font-medium text-slate-500 hover:border-slate-300 transition-all" data-border="1">Thin</button>
+            <button type="button" class="border-btn active px-3.5 py-2 rounded-lg border-2 border-dash bg-dash/5 text-[13px] font-medium text-dash transition-all" data-border="4">Normal</button>
+            <button type="button" class="border-btn px-3.5 py-2 rounded-lg border-2 border-slate-200 text-[13px] font-medium text-slate-500 hover:border-slate-300 transition-all" data-border="8">Thick</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Preview -->
+  <div class="lg:col-span-3">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-heading font-bold text-ink text-[15px]">Preview</h3>
+        <span class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-1 rounded-md">Live preview</span>
+      </div>
+      <div id="preview-container" class="min-h-[320px] bg-slate-50 rounded-xl border border-slate-100 p-6 flex items-center justify-center overflow-hidden">
+        <canvas id="qr-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ DOWNLOAD ═══════ -->
+<div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-dash-50 flex items-center justify-center">
+        <svg class="w-4 h-4 text-dash" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+      </div>
+      <div>
+        <h3 class="font-heading font-bold text-ink text-[15px]">Download QR Code</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5">High-resolution PNG with your custom settings</p>
+      </div>
+    </div>
+    <form method="POST" action="{% url 'dashboard_qr_code' %}">
+      {% csrf_token %}
+      <input type="hidden" name="fg_color" id="form-fg-color" value="#1e293b">
+      <input type="hidden" name="bg_color" id="form-bg-color" value="#ffffff">
+      <input type="hidden" name="box_size" id="form-box-size" value="10">
+      <input type="hidden" name="border" id="form-border" value="4">
+      <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 bg-dash text-white font-medium rounded-xl hover:bg-dash-hover transition-colors text-[13px]">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+        <span>Download PNG</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+{% if not upgrade_required %}
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if not upgrade_required %}
+<script src="{% static 'js/templates/dashboard/qr_code.js' %}"></script>
+{% endif %}
+{% endblock %}

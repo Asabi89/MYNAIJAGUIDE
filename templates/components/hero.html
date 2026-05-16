@@ -1,0 +1,60 @@
+{% load static %}
+
+<section class="relative overflow-hidden lg:flex lg:flex-col lg:justify-center" style="background:#fff;min-height:auto;" id="hero-section">
+<style>#hero-section{min-height:auto}@media(min-width:1024px){#hero-section{min-height:calc(100vh - 68px);max-height:calc(100vh - 68px)}}</style>
+
+  <!-- Layered green waves at bottom -->
+  <div class="absolute bottom-0 left-0 right-0 pointer-events-none" aria-hidden="true" style="line-height:0;">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" style="width:100%;height:220px;display:block;">
+      <path d="M0,320 L0,220 Q180,160 360,200 T720,180 T1080,210 T1440,170 L1440,320 Z" fill="#f0fdf4"/>
+      <path d="M0,320 L0,250 Q200,200 400,240 T800,210 T1200,250 T1440,220 L1440,320 Z" fill="#dcfce7"/>
+      <path d="M0,320 L0,280 Q240,250 480,270 T960,255 T1440,275 L1440,320 Z" fill="#bbf7d0" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-20 lg:py-16 text-center">
+
+    <!-- Heading -->
+    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight mb-4" style="color:#0f172a;">
+      {{ hero.heading_line1 }}
+      <span style="color:#16a34a;"> {{ hero.heading_highlight }}</span>
+    </h1>
+
+    <!-- Subheading -->
+    <p class="text-base sm:text-lg leading-relaxed max-w-lg mx-auto mb-10" style="color:#64748b;">
+      {{ hero.subheading }}
+    </p>
+
+    <!-- Search bar -->
+    <div class="relative max-w-xl mx-auto" id="hero-search-wrapper" style="margin-bottom:5rem;">
+      <form action="/browse/" method="GET">
+        <div class="flex items-center rounded-full px-5 py-3 transition-all duration-300" style="background:#fff;border:1.5px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.06);" tabindex="-1">
+          <svg class="h-5 w-5 shrink-0 mr-3" style="color:#16a34a;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" name="q" id="hero-search-input" placeholder="{{ hero.search_placeholder }}" autocomplete="off" class="flex-1 bg-transparent text-base outline-none border-none" style="color:#1e293b;" onfocus="this.parentElement.style.boxShadow='0 4px 20px rgba(22,163,74,0.12),0 0 0 3px rgba(22,163,74,0.1)';this.parentElement.style.borderColor='#86efac'" onblur="this.parentElement.style.boxShadow='0 2px 8px rgba(0,0,0,0.06)';this.parentElement.style.borderColor='#e2e8f0'">
+        </div>
+      </form>
+      <div id="hero-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden max-h-72 overflow-y-auto"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex items-center justify-center gap-8 sm:gap-12">
+      <div class="text-center">
+        <div class="text-2xl sm:text-3xl font-extrabold font-heading" style="color:#0f172a;">{{ total_reviews }}</div>
+        <div class="text-[11px] sm:text-xs font-medium mt-1 uppercase tracking-wider" style="color:#94a3b8;">{{ hero.stat1_label }}</div>
+      </div>
+      <div style="width:1px;height:36px;background:#e2e8f0;"></div>
+      <div class="text-center">
+        <div class="text-2xl sm:text-3xl font-extrabold font-heading" style="color:#0f172a;">{{ total_businesses }}</div>
+        <div class="text-[11px] sm:text-xs font-medium mt-1 uppercase tracking-wider" style="color:#94a3b8;">{{ hero.stat2_label }}</div>
+      </div>
+      <div style="width:1px;height:36px;background:#e2e8f0;"></div>
+      <div class="text-center">
+        <div class="text-2xl sm:text-3xl font-extrabold font-heading" style="color:#0f172a;">{{ total_cities }}</div>
+        <div class="text-[11px] sm:text-xs font-medium mt-1 uppercase tracking-wider" style="color:#94a3b8;">{{ hero.stat3_label }}</div>
+      </div>
+    </div>
+
+  </div>
+</section>

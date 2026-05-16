@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cookie Policy{% endblock %}
+{% block meta_description %}Cookie Policy for MyNaijaGuide — Learn how we use cookies to improve your experience.{% endblock %}
+
+{% block content %}
+<section class="py-16 bg-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-8">Cookie Policy</h1>
+
+    <div class="prose prose-slate max-w-none space-y-6">
+      <p class="text-slate-600 leading-relaxed">Last updated: February 2026</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">What Are Cookies?</h2>
+      <p class="text-slate-600 leading-relaxed">Cookies are small text files that are placed on your device when you visit our website. They help us provide you with a better experience by remembering your preferences and understanding how you use our platform.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">How We Use Cookies</h2>
+
+      <h3 class="text-lg font-semibold text-slate-800 mt-6">Essential Cookies</h3>
+      <p class="text-slate-600 leading-relaxed">These cookies are necessary for the website to function properly. They enable core features such as security, session management, and CSRF protection. You cannot opt out of these cookies.</p>
+      <ul class="list-disc list-inside text-slate-600 space-y-1">
+        <li><strong>csrftoken</strong> Protects against cross-site request forgery</li>
+        <li><strong>sessionid</strong> Manages your login session</li>
+        <li><strong>mng_cookie_consent</strong> Stores your cookie consent preference</li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-slate-800 mt-6">Analytics Cookies</h3>
+      <p class="text-slate-600 leading-relaxed">These cookies help us understand how visitors interact with our website by collecting anonymous information. This helps us improve our platform.</p>
+
+      <h3 class="text-lg font-semibold text-slate-800 mt-6">Functional Cookies</h3>
+      <p class="text-slate-600 leading-relaxed">These cookies enable enhanced functionality and personalization, such as remembering your preferences and settings.</p>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">Managing Your Cookie Preferences</h2>
+      <p class="text-slate-600 leading-relaxed">You can manage your cookie preferences at any time by clicking the button below or adjusting your browser settings.</p>
+
+      <div class="mt-4">
+        <button type="button" id="reset-cookie-preferences" class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors duration-200">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Reset Cookie Preferences
+        </button>
+      </div>
+
+      <h2 class="text-xl font-semibold text-slate-900 mt-8">Contact Us</h2>
+      <p class="text-slate-600 leading-relaxed">If you have questions about our cookie policy, please contact us at <a href="mailto:{{ site.footer_email }}" class="text-blue-600 hover:underline">{{ site.footer_email }}</a>.</p>
+    </div>
+  </div>
+</section>
+<script src="{% static 'js/templates/pages/cookies.js' %}"></script>
+{% endblock %}

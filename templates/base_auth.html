@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MyNaijaGuide{% endblock %} | Trusted Business Reviews</title>
+
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans text-ink bg-white antialiased">
+
+  {% if messages %}
+  <div class="fixed top-4 left-0 right-0 z-50 flex flex-col items-center gap-2 px-4 pointer-events-none" id="messages-container">
+    {% for message in messages %}
+    <div class="pointer-events-auto w-full max-w-xl rounded-lg px-4 py-3 text-sm font-medium shadow-lg flex items-center justify-between
+      {% if message.tags == 'success' %}bg-green-50 text-green-800 border border-green-200
+      {% elif message.tags == 'error' %}bg-red-50 text-red-800 border border-red-200
+      {% elif message.tags == 'warning' %}bg-yellow-50 text-yellow-800 border border-yellow-200
+      {% else %}bg-blue-50 text-blue-800 border border-blue-200{% endif %}"
+      role="alert">
+      <div class="flex items-center gap-2">
+        {% if message.tags == 'success' %}
+        <svg class="h-5 w-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        {% elif message.tags == 'error' %}
+        <svg class="h-5 w-5 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        {% elif message.tags == 'warning' %}
+        <svg class="h-5 w-5 text-yellow-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.6 14.86A1 1 0 002.55 20h18.9a1 1 0 00.86-1.28l-8.6-14.86a1 1 0 00-1.72 0z"/></svg>
+        {% else %}
+        <svg class="h-5 w-5 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        {% endif %}
+        <span>{{ message }}</span>
+      </div>
+      <button type="button" data-dismiss="closest" class="ml-4 shrink-0 opacity-60 hover:opacity-100 transition">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <script src="{% static 'js/common/dom-actions.js' %}"></script>
+  <script src="{% static 'js/templates/base_auth.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

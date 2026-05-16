@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Reviews{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<section class="bg-cream py-10 sm:py-14">
+  <div class="container-custom">
+    <div class="text-center mb-8">
+      <h1 class="font-heading text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-2">My Reviews</h1>
+      <p class="text-muted text-sm sm:text-base">Manage and track all your reviews in one place.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex items-center justify-center gap-4 sm:gap-6">
+      <div class="bg-white card px-5 py-3 text-center">
+        <p class="font-heading text-xl font-bold text-ink">{{ stats.total }}</p>
+        <p class="text-xs text-muted mt-0.5">Total Reviews</p>
+      </div>
+      <div class="bg-white card px-5 py-3 text-center">
+        <div class="flex items-center justify-center gap-1">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span class="font-heading text-xl font-bold text-ink">{{ stats.avg_rating|floatformat:1 }}</span>
+        </div>
+        <p class="text-xs text-muted mt-0.5">Avg Rating</p>
+      </div>
+      <div class="bg-white card px-5 py-3 text-center">
+        <p class="font-heading text-xl font-bold text-ink">{{ stats.helpful_votes }}</p>
+        <p class="text-xs text-muted mt-0.5">Helpful Votes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews List -->
+<section class="bg-white section-padding">
+  <div class="container-custom max-w-4xl mx-auto">
+
+    {% if reviews %}
+    <div class="divide-y divide-slate-100">
+      {% for review in reviews %}
+      <div class="py-6 {% if forloop.first %}pt-0{% endif %}">
+        <div class="flex items-start justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
+              {% if review.business.logo %}
+              <img src="{{ review.business.logo.url }}" alt="" class="w-full h-full object-cover">
+              {% else %}
+              <span class="font-heading font-bold text-primary text-sm">{{ review.business.name|make_list|first|upper }}</span>
+              {% endif %}
+            </div>
+            <div class="min-w-0">
+              <a href="{% url 'business_detail' slug=review.business.slug %}" class="font-heading font-semibold text-ink text-base hover:text-primary transition-colors duration-200">{{ review.business.name }}</a>
+              <div class="flex items-center gap-0.5 mt-0.5">
+                {% for i in "12345" %}
+                <svg class="w-3.5 h-3.5 {% if forloop.counter <= review.rating %}text-amber-400{% else %}text-slate-300{% endif %}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <span class="text-xs text-muted shrink-0">{{ review.created_at|date:"M d, Y" }}</span>
+        </div>
+
+        {% if review.title %}
+        <h4 class="font-medium text-ink text-sm mt-3">{{ review.title }}</h4>
+        {% endif %}
+        <div class="review-text-wrap">
+          <p class="text-sm text-muted mt-1 leading-relaxed review-text line-clamp-3">{{ review.content }}</p>
+          <button type="button" class="text-xs font-medium text-primary hover:text-primary-hover mt-1 hidden review-toggle">See more</button>
+        </div>
+
+        {% if review.reply %}
+        <div class="bg-slate-50 rounded-xl p-3 mt-3">
+          <p class="text-xs font-semibold text-ink mb-1">Response from {{ review.business.name }}</p>
+          <p class="text-sm text-muted leading-relaxed">{{ review.reply.content }}</p>
+        </div>
+        {% endif %}
+
+        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+          <span class="text-xs text-muted">{{ review.votes.count }} people found this helpful</span>
+          <div class="flex items-center gap-3">
+            <a href="{% url 'edit_review' review.pk %}" class="text-xs font-medium text-primary hover:text-primary-hover transition-colors duration-200">Edit</a>
+            <form method="post" action="{% url 'delete_review' review.pk %}" class="inline" data-confirm-submit="Are you sure you want to delete this review?">
+              {% csrf_token %}
+              <button type="submit" class="text-xs font-medium text-red-500 hover:text-red-600 transition-colors duration-200">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if reviews.has_other_pages %}
+    <nav class="mt-10 flex items-center justify-center gap-1.5">
+      {% if reviews.has_previous %}
+      <a href="?page={{ reviews.previous_page_number }}" class="px-3.5 py-2 text-sm text-muted rounded-lg hover:bg-slate-100 transition-colors duration-200">Previous</a>
+      {% endif %}
+      {% for num in reviews.paginator.page_range %}
+      <a href="?page={{ num }}" class="px-3.5 py-2 text-sm rounded-lg transition-colors duration-200 {% if reviews.number == num %}font-semibold text-white bg-primary{% else %}text-muted hover:bg-slate-100{% endif %}">{{ num }}</a>
+      {% endfor %}
+      {% if reviews.has_next %}
+      <a href="?page={{ reviews.next_page_number }}" class="px-3.5 py-2 text-sm text-muted rounded-lg hover:bg-slate-100 transition-colors duration-200">Next</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-16">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cream mb-4">
+        <svg class="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+        </svg>
+      </div>
+      <h3 class="font-heading text-lg font-bold text-ink mb-1">No reviews yet</h3>
+      <p class="text-sm text-muted mb-6">Share your experiences and help others make informed decisions.</p>
+      <a href="{% url 'write_review' %}" class="btn-primary">Write Your First Review</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates/reviews/my_reviews.js' %}"></script>
+{% endblock %}

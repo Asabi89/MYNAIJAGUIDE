@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+{% block meta_description %}Learn about MyNaijaGuide — Nigeria's trusted platform for honest business reviews.{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-cream section-padding">
+  <div class="container-custom text-center max-w-3xl mx-auto">
+    <h1 class="font-heading text-3xl sm:text-4xl font-bold text-ink mb-4">About MyNaijaGuide</h1>
+    <p class="text-muted text-base sm:text-lg leading-relaxed">We're building the most trusted platform for discovering and reviewing businesses across Nigeria.</p>
+  </div>
+</section>
+
+<!-- Mission -->
+<section class="section-padding bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-ink mb-4">Our Mission</h2>
+        <p class="text-muted leading-relaxed mb-4">Every day, millions of Nigerians search for reliable businesses — from restaurants and hospitals to mechanics and schools. Yet finding honest, up-to-date information remains a challenge.</p>
+        <p class="text-muted leading-relaxed">MyNaijaGuide bridges that gap. We empower consumers to share real experiences and help great businesses get the recognition they deserve.</p>
+      </div>
+      <div class="bg-cream rounded-2xl p-8 text-center">
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <p class="text-3xl font-bold text-primary">{{ total_reviews|default:"50K+" }}</p>
+            <p class="text-sm text-muted mt-1">Reviews</p>
+          </div>
+          <div>
+            <p class="text-3xl font-bold text-primary">{{ total_businesses|default:"10K+" }}</p>
+            <p class="text-sm text-muted mt-1">Businesses</p>
+          </div>
+          <div>
+            <p class="text-3xl font-bold text-primary">{{ total_cities|default:"500+" }}</p>
+            <p class="text-sm text-muted mt-1">Cities</p>
+          </div>
+          <div>
+            <p class="text-3xl font-bold text-primary">36</p>
+            <p class="text-sm text-muted mt-1">States</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section-padding bg-cream">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-heading text-2xl font-bold text-ink mb-8 text-center">What We Stand For</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 text-center border border-slate-200">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-ink mb-2">Trust & Transparency</h3>
+        <p class="text-sm text-muted leading-relaxed">Every review is from a real person. We fight fake reviews so you can make confident decisions.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center border border-slate-200">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-ink mb-2">Community First</h3>
+        <p class="text-sm text-muted leading-relaxed">Built by Nigerians, for Nigerians. Our platform amplifies local voices and supports local businesses.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center border border-slate-200">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-ink mb-2">Business Growth</h3>
+        <p class="text-sm text-muted leading-relaxed">We give businesses tools to manage reviews, engage customers, and build lasting reputations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-padding bg-white">
+  <div class="max-w-2xl mx-auto px-4 text-center">
+    <h2 class="font-heading text-2xl font-bold text-ink mb-4">Join the Community</h2>
+    <p class="text-muted mb-6">Whether you're a customer looking for great businesses or a business owner wanting to grow — we'd love to have you.</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="/browse/" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl transition text-sm">Browse Businesses</a>
+      <a href="/for-business/" class="inline-flex items-center px-6 py-3 bg-white hover:bg-slate-50 text-ink font-semibold border border-slate-200 rounded-xl transition text-sm">List Your Business</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

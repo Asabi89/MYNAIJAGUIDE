@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Review {{ invitation.business.name }}{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="bg-cream section-padding">
+  <div class="container-custom text-center max-w-2xl mx-auto">
+    {% if invitation.business.logo %}
+    <img src="{{ invitation.business.logo.url }}" alt="{{ invitation.business.name }}" class="w-16 h-16 rounded-xl object-cover mx-auto mb-4">
+    {% endif %}
+    <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink mb-3">Review {{ invitation.business.name }}</h1>
+    <p class="text-muted text-sm md:text-base">You've been invited to share your experience.</p>
+  </div>
+</section>
+
+<!-- Form Section -->
+<section class="section-padding bg-white">
+  <div class="container-custom">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-4xl mx-auto">
+
+      <!-- Main Card -->
+      <div class="lg:col-span-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+
+          {% if completed %}
+          <!-- Already Completed -->
+          <div class="text-center py-8">
+            <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h2 class="font-heading text-2xl font-bold text-ink mb-2">Thank You!</h2>
+            <p class="text-muted text-sm mb-6">You've already submitted your review for {{ invitation.business.name }}. We appreciate your feedback!</p>
+            <a href="{% url 'business_detail' slug=invitation.business.slug %}"
+              class="inline-block bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 px-6 rounded-xl transition-all duration-200 text-sm">
+              View Business
+            </a>
+          </div>
+          {% else %}
+
+          {% if messages %}
+          <div class="mb-4 space-y-2">
+            {% for message in messages %}
+            <div class="px-4 py-3 rounded-xl text-sm {% if message.tags == 'error' %}bg-red-50 text-red-700 border border-red-200{% elif message.tags == 'success' %}bg-green-50 text-green-700 border border-green-200{% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+              {{ message }}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <form method="post" class="space-y-6" novalidate>
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div>
+              <label for="reviewer_name" class="block text-xs font-medium text-ink mb-1.5">Your Name</label>
+              <input type="text" name="name" id="reviewer_name"
+                class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                placeholder="Enter your name" value="{{ submitted_name|default:invitation.customer_name }}">
+            </div>
+
+            <!-- Star Rating -->
+            <div>
+              <label class="block text-xs font-medium text-ink mb-2">Your Rating</label>
+              <input type="hidden" name="rating" id="rating_value" value="{% if submitted_rating %}{{ submitted_rating }}{% else %}0{% endif %}">
+              <div class="flex items-center gap-1" id="star-rating">
+                {% for i in "12345" %}
+                <button type="button" class="star-btn p-0.5 transition-transform duration-150 hover:scale-110" data-value="{{ forloop.counter }}">
+                  <svg class="w-8 h-8 text-slate-300 transition-colors duration-150" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </button>
+                {% endfor %}
+                <span class="ml-2 text-sm text-muted" id="rating-label">Select a rating</span>
+              </div>
+            </div>
+
+            <!-- Review Title -->
+            <div>
+              <label for="review_title" class="block text-xs font-medium text-ink mb-1.5">Review Title</label>
+              <input type="text" name="title" id="review_title"
+                class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                placeholder="Summarize your experience" value="{{ submitted_title|default:'' }}">
+            </div>
+
+            <!-- Review Body -->
+            <div>
+              <label for="review_body" class="block text-xs font-medium text-ink mb-1.5">Your Review</label>
+              <textarea name="body" id="review_body" rows="5" maxlength="2000"
+                class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none"
+                placeholder="Tell others about your experience. What did you like? What could be improved?" required>{{ submitted_content|default:'' }}</textarea>
+              <p class="text-xs text-muted mt-1 text-right"><span id="charCount">0</span>/2000</p>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+              class="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-3 rounded-xl transition-all duration-200 shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/25 text-sm">
+              Submit Review
+            </button>
+          </form>
+
+          {% if show_auth_prompt %}
+          <!-- Auth Prompt Overlay -->
+          <div id="auth-prompt" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 text-center">
+              <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-ink mb-2">Almost there!</h3>
+              <p class="text-muted text-sm mb-6">Your review is ready. Sign in or create an account to publish it.</p>
+              <div class="flex flex-col gap-3">
+                <a href="/accounts/login/?next=/r/{{ invitation.token }}/"
+                  class="w-full inline-flex items-center justify-center px-6 py-3 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl transition-all duration-200 text-sm">
+                  Sign In
+                </a>
+                <a href="/accounts/signup/?next=/r/{{ invitation.token }}/"
+                  class="w-full inline-flex items-center justify-center px-6 py-3 bg-white hover:bg-slate-50 text-ink font-semibold border border-slate-200 rounded-xl transition-all duration-200 text-sm">
+                  Create Account
+                </a>
+              </div>
+              <button type="button" data-dismiss-target="#auth-prompt" class="mt-4 text-sm text-muted hover:text-ink transition-colors">
+                Go back and edit
+              </button>
+            </div>
+          </div>
+          {% endif %}
+
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Tips Sidebar -->
+      <div class="lg:col-span-4">
+        <div class="bg-cream border border-slate-200 rounded-2xl p-6 sticky top-24">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+            </svg>
+            <h3 class="font-heading font-bold text-ink text-sm">Tips for a great review</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Be specific</strong> mention what you ordered, used, or experienced.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Stay honest</strong> your genuine opinion helps the community most.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Mention staff by role</strong> e.g. "the manager" or "our server."</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Include both pros and cons</strong> balanced reviews are the most useful.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates/reviews/review_form.js' %}"></script>
+{% endblock %}

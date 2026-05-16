@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Write a Review{% endblock %}
+
+{% block content %}
+<!-- Hero Search Section -->
+<section class="bg-cream section-padding">
+  <div class="container-custom text-center max-w-2xl mx-auto">
+    <h1 class="font-heading text-3xl md:text-4xl font-bold text-ink mb-3">Write a Review</h1>
+    <p class="text-muted text-sm md:text-base mb-6">Search for a business to share your experience.</p>
+
+    <!-- Search Bar -->
+    <div class="relative max-w-xl mx-auto" id="business-search-wrapper">
+      <div class="flex bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden focus-within:border-primary/50 focus-within:shadow-md focus-within:shadow-primary/10 transition-all duration-200">
+        <div class="flex flex-1 items-center">
+          <svg class="w-5 h-5 text-slate-400 ml-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="business-search-input" autocomplete="off"
+            class="flex-1 min-w-0 px-3 py-3.5 text-sm text-ink placeholder-slate-400 outline-none bg-transparent"
+            placeholder="Search by business name or city...">
+        </div>
+        <button type="button" id="search-btn" class="shrink-0 px-5 bg-primary text-white hover:bg-primary-hover transition-colors duration-200" aria-label="Search">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Suggestions Dropdown -->
+      <div id="search-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-50 overflow-hidden max-h-80 overflow-y-auto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Searches Section -->
+<div id="recent-searches-section" class="bg-white border-b border-slate-100 py-6 hidden">
+  <div class="container-custom">
+    <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">Recently Searched</h3>
+    <div class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+    </div>
+  </div>
+</div>
+
+<!-- Selected Business Banner -->
+<div id="selected-business-banner" class="bg-primary/5 border-b border-primary/10 py-4 hidden">
+  <div class="container-custom">
+    <div class="flex items-center justify-between max-w-4xl mx-auto">
+      <div class="flex items-center gap-3">
+        <div id="selected-biz-logo" class="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center overflow-hidden">
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink" id="selected-biz-name"></p>
+          <p class="text-xs text-muted" id="selected-biz-meta"></p>
+        </div>
+      </div>
+      <button type="button" id="clear-selected-biz" class="text-xs text-muted hover:text-red-500 transition-colors duration-200 flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        Change
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Form Section -->
+<section
+  class="section-padding bg-white"
+  id="review-form-section"
+  data-search-url="{% url 'business_search_api' %}"
+  data-selected-business-id="{% if selected_business %}{{ selected_business.id }}{% endif %}"
+  data-selected-business-name="{% if selected_business %}{{ selected_business.name|escapejs }}{% endif %}"
+  data-selected-business-slug="{% if selected_business %}{{ selected_business.slug|escapejs }}{% endif %}"
+  data-selected-business-logo="{% if selected_business and selected_business.logo %}{{ selected_business.logo.url|escapejs }}{% endif %}"
+  data-selected-business-category="{% if selected_business and selected_business.category %}{{ selected_business.category.name|escapejs }}{% endif %}"
+  data-selected-business-city="{% if selected_business %}{{ selected_business.city|escapejs }}{% endif %}"
+  data-selected-business-state="{% if selected_business %}{{ selected_business.state|escapejs }}{% endif %}"
+  data-selected-business-avg-rating="{% if selected_business %}{{ selected_business.avg_rating }}{% endif %}"
+  data-selected-business-review-count="{% if selected_business %}{{ selected_business.review_count }}{% endif %}"
+>
+  <div class="container-custom">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-4xl mx-auto">
+
+      <!-- Form Card -->
+      <div class="lg:col-span-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+          {% if messages %}
+          <div class="mb-4 space-y-2">
+            {% for message in messages %}
+            <div class="px-4 py-3 rounded-xl text-sm {% if message.tags == 'error' %}bg-red-50 text-red-700 border border-red-200{% elif message.tags == 'success' %}bg-green-50 text-green-700 border border-green-200{% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+              {{ message }}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <!-- No Business Selected State -->
+          <div id="no-business-state" class="text-center py-8">
+            <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-ink text-base mb-1">Search for a business first</h3>
+            <p class="text-sm text-muted">Use the search bar above to find the business you want to review.</p>
+          </div>
+
+          <form method="post" action="/reviews/write/" enctype="multipart/form-data" class="space-y-6 hidden" id="review-form" novalidate>
+            {% csrf_token %}
+
+            <!-- Hidden Business ID -->
+            <input type="hidden" name="business_id" id="business_id_input" value="{% if selected_business %}{{ selected_business.id }}{% endif %}">
+
+            <!-- Star Rating -->
+            <div>
+              <label class="block text-xs font-medium text-ink mb-2">Your Rating</label>
+              <input type="hidden" name="rating" id="rating_value" value="{% if submitted_rating %}{{ submitted_rating }}{% else %}0{% endif %}">
+              <div class="flex items-center gap-1" id="star-rating">
+                {% for i in "12345" %}
+                <button type="button" class="star-btn p-0.5 transition-transform duration-150 hover:scale-110" data-value="{{ forloop.counter }}">
+                  <svg class="w-8 h-8 text-slate-300 transition-colors duration-150" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </button>
+                {% endfor %}
+                <span class="ml-2 text-sm text-muted" id="rating-label">Select a rating</span>
+              </div>
+            </div>
+
+            <!-- Review Title -->
+            <div>
+              <label for="review_title" class="block text-xs font-medium text-ink mb-1.5">Review Title</label>
+              <input type="text" name="title" id="review_title"
+                class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                placeholder="Summarize your experience" value="{{ submitted_title|default:'' }}" required>
+            </div>
+
+            <!-- Review Body -->
+            <div>
+              <label for="review_body" class="block text-xs font-medium text-ink mb-1.5">Your Review</label>
+              <textarea name="body" id="review_body" rows="5" maxlength="2000"
+                class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 resize-none"
+                placeholder="Tell others about your experience. What did you like? What could be improved?" required>{{ submitted_content|default:'' }}</textarea>
+              <p class="text-xs text-muted mt-1 text-right"><span id="charCount">0</span>/2000</p>
+            </div>
+
+            <!-- Photo Upload -->
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1.5">Upload Photos <span class="text-muted font-normal">(optional, max 5)</span></label>
+              <label for="photo_upload" id="photo_dropzone" class="flex flex-col items-center justify-center w-full py-8 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-all duration-200">
+                <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/>
+                </svg>
+                <span class="text-sm text-muted">Click to upload photos</span>
+                <span class="text-xs text-slate-400 mt-1">JPG, PNG up to 5MB each</span>
+                <input type="file" name="photos" id="photo_upload" class="hidden" accept="image/*" multiple>
+              </label>
+              <div id="photo_previews" class="flex flex-wrap gap-2 mt-3 hidden"></div>
+            </div>
+
+            <!-- Would You Recommend? -->
+            <div>
+              <label class="block text-xs font-medium text-ink mb-2">Would you recommend this business?</label>
+              <input type="hidden" name="recommend" id="recommend_value" value="">
+              <div class="flex gap-3" id="recommend-toggle">
+                <button type="button" data-value="yes"
+                  class="recommend-btn flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 text-muted bg-white hover:border-primary hover:text-primary transition-all duration-200">
+                  👍 Yes
+                </button>
+                <button type="button" data-value="no"
+                  class="recommend-btn flex-1 py-2.5 rounded-xl text-sm font-medium border border-slate-200 text-muted bg-white hover:border-slate-400 hover:text-ink transition-all duration-200">
+                  👎 No
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+              class="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-3 rounded-xl transition-all duration-200 shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/25 text-sm">
+              Submit Review
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tips Sidebar -->
+      <div class="lg:col-span-4">
+        <div class="bg-cream border border-slate-200 rounded-2xl p-6 sticky top-24">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+            </svg>
+            <h3 class="font-heading font-bold text-ink text-sm">Tips for a great review</h3>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Be specific</strong> mention what you ordered, used, or experienced.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Stay honest</strong> your genuine opinion helps the community most.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Mention staff by role</strong> e.g. "the manager" or "our server."</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-sm text-muted leading-snug"><strong class="text-ink">Include both pros and cons</strong> balanced reviews are the most useful.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/templates/reviews/write_review.js' %}"></script>
+{% endblock %}
